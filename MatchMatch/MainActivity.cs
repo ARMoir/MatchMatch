@@ -547,7 +547,7 @@ namespace MatchMatch
             Themes.Add("Cards");
 
 
-            ArrayAdapter ThemeSet = new ArrayAdapter(this, Android.Resource.Layout.SimpleSpinnerItem, Themes);
+            ArrayAdapter ThemeSet = new ArrayAdapter(this, Resource.Layout.spinner_item, Themes);
             ThemePicker.Adapter = ThemeSet;
 
           
