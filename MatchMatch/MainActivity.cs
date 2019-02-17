@@ -410,12 +410,7 @@ namespace MatchMatch
             T49.Text = " ";
             T50.Text = " ";
 
-            T1.Enabled = false;
-            T11.Enabled = false;
-            T21.Enabled = false;
-            T1.SetTextColor(White);
-            T11.SetTextColor(White);
-            T21.SetTextColor(White);
+
 
             chronometer1.Typeface = Font;
             chronometer1.TextSize = SizeText;
@@ -539,6 +534,12 @@ namespace MatchMatch
             T1.LayoutParameters.Width = 1000;
             T11.LayoutParameters.Width = 1000;
             T21.LayoutParameters.Width = 1000;
+            T1.Enabled = false;
+            T11.Enabled = false;
+            T21.Enabled = false;
+            T1.SetTextColor(White);
+            T11.SetTextColor(White);
+            T21.SetTextColor(White);
 
 
             List<string> Themes = new List<string>();
