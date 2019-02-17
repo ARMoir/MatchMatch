@@ -334,56 +334,7 @@ namespace MatchMatch
             Android.Widget.Button NewGame = FindViewById<Android.Widget.Button>(Resource.Id.NewGame);
             Spinner ThemePicker = FindViewById<Spinner>(Resource.Id.ThemePicker);
 
-            T1.Text =  "Pick a Theme";
-            T2.Text =  " ";
-            T3.Text =  " ";
-            T4.Text =  " ";
-            T5.Text =  " ";
-            T6.Text =  " ";
-            T7.Text =  " ";
-            T8.Text =  " ";
-            T9.Text =  " ";
-            T10.Text =  " ";
-            T11.Text = "Set the Grid Size";
-            T12.Text =  " ";
-            T13.Text =  " ";
-            T14.Text =  " ";
-            T15.Text =  " ";
-            T16.Text =  " ";
-            T17.Text =  " ";
-            T18.Text =  " ";
-            T19.Text =  " ";
-            T20.Text =  " ";
-            T21.Text =  "Find All the Matches";
-            T22.Text =  " ";
-            T23.Text =  " ";
-            T24.Text =  " ";
-            T25.Text =  " ";
-            T26.Text =  " ";
-            T27.Text =  " ";
-            T28.Text =  " ";
-            T29.Text =  " ";
-            T30.Text =  " ";
-            T31.Text =  " ";
-            T32.Text =  " ";
-            T33.Text =  " ";
-            T34.Text =  " ";
-            T35.Text =  " ";
-            T36.Text =  " ";
-            T37.Text =  " ";
-            T38.Text =  " ";
-            T39.Text =  " ";
-            T40.Text =  " ";
-            T41.Text =  " ";
-            T42.Text =  " ";
-            T43.Text =  " ";
-            T44.Text =  " ";
-            T45.Text =  " ";
-            T46.Text =  " ";
-            T47.Text =  " ";
-            T48.Text =  " ";
-            T49.Text =  " ";
-            T50.Text =  " ";
+           
 
             Android.Graphics.Color White = (Android.Graphics.Color.White);
             Android.Graphics.Color Green = (Android.Graphics.Color.Green);
@@ -408,6 +359,63 @@ namespace MatchMatch
             int width = (int)(metric.WidthPixels / 10.3);
             int height = (int)(metric.HeightPixels / 8);
 
+            T1.Text = "Pick a Theme";
+            T2.Text = " ";
+            T3.Text = " ";
+            T4.Text = " ";
+            T5.Text = " ";
+            T6.Text = " ";
+            T7.Text = " ";
+            T8.Text = " ";
+            T9.Text = " ";
+            T10.Text = " ";
+            T11.Text = "Set the Grid Size";
+            T12.Text = " ";
+            T13.Text = " ";
+            T14.Text = " ";
+            T15.Text = " ";
+            T16.Text = " ";
+            T17.Text = " ";
+            T18.Text = " ";
+            T19.Text = " ";
+            T20.Text = " ";
+            T21.Text = "Find All the Matches";
+            T22.Text = " ";
+            T23.Text = " ";
+            T24.Text = " ";
+            T25.Text = " ";
+            T26.Text = " ";
+            T27.Text = " ";
+            T28.Text = " ";
+            T29.Text = " ";
+            T30.Text = " ";
+            T31.Text = " ";
+            T32.Text = " ";
+            T33.Text = " ";
+            T34.Text = " ";
+            T35.Text = " ";
+            T36.Text = " ";
+            T37.Text = " ";
+            T38.Text = " ";
+            T39.Text = " ";
+            T40.Text = " ";
+            T41.Text = " ";
+            T42.Text = " ";
+            T43.Text = " ";
+            T44.Text = " ";
+            T45.Text = " ";
+            T46.Text = " ";
+            T47.Text = " ";
+            T48.Text = " ";
+            T49.Text = " ";
+            T50.Text = " ";
+
+            T1.Enabled = false;
+            T11.Enabled = false;
+            T21.Enabled = false;
+            T1.SetTextColor(White);
+            T11.SetTextColor(White);
+            T21.SetTextColor(White);
 
             chronometer1.Typeface = Font;
             chronometer1.TextSize = SizeText;
@@ -418,6 +426,7 @@ namespace MatchMatch
             MatchCount.Typeface = Font;
             MatchCount.TextSize = SizeText;
             MatchCount.SetTextColor(White);
+
 
             toolbar1.LayoutParameters.Height = height;
             toolbar2.LayoutParameters.Height = height;
@@ -1338,7 +1347,10 @@ namespace MatchMatch
 
                 SetTheme(ThemePicker.SelectedItem.ToString());
 
-                
+                T1.Enabled = true;
+                T11.Enabled = true;
+                T21.Enabled = true;
+
                 Clean();
 
 
