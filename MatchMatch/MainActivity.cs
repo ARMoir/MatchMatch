@@ -6,6 +6,7 @@ using System;
 using Android.Graphics;
 using Android.Content.PM;
 using Xamarin.Forms;
+using Android.Views;
 
 namespace MatchMatch
 {
@@ -210,6 +211,52 @@ namespace MatchMatch
 
         public static Android.Graphics.Typeface Font;
         public static string FontName = "";
+
+        Xamarin.Forms.NavigationPage navPage = new Xamarin.Forms.NavigationPage
+        {
+            BarBackgroundColor = Xamarin.Forms.Color.Black,
+            BarTextColor = Xamarin.Forms.Color.Black,
+        };
+
+        //Top Menu
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="menu"></param>
+        /// <returns></returns>
+        public override bool OnCreateOptionsMenu(IMenu menu)
+        {
+            MenuInflater.Inflate(Resource.Layout.top_menus, menu);
+
+            return base.OnCreateOptionsMenu(menu);
+        }
+
+        public override bool OnOptionsItemSelected(IMenuItem item)
+        {
+            //Toast.MakeText(this, "Action selected: " + item.TitleFormatted,
+            //  ToastLength.Short).Show();
+            string MenuItem = item.ToString();
+
+            if (MenuItem == "About")
+            {
+
+                Android.App.AlertDialog.Builder builder = new Android.App.AlertDialog.Builder(this);
+                builder.SetTitle("MatchMatch");
+                builder.SetMessage("Created by Alex Moir" + (Char)10 + "AlexRMoir@Gmail.com");
+                Android.App.AlertDialog dialog = builder.Create();
+                dialog.Show();
+            }
+
+            if (MenuItem == "Exit")
+            {
+                while (true)
+                {
+                    Android.OS.Process.KillProcess(Android.OS.Process.MyPid());
+                }
+            }
+
+            return base.OnOptionsItemSelected(item);
+        }
 
 
         protected override void OnCreate(Bundle savedInstanceState)

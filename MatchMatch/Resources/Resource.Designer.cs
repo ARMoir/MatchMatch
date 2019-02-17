@@ -3174,11 +3174,17 @@ namespace MatchMatch
 			// aapt resource value: 0x7f080048
 			public const int list_item = 2131230792;
 			
-			// aapt resource value: 0x7f0800f3
-			public const int masked = 2131230963;
+			// aapt resource value: 0x7f0800f5
+			public const int masked = 2131230965;
 			
 			// aapt resource value: 0x7f0800e1
 			public const int media_actions = 2131230945;
+			
+			// aapt resource value: 0x7f0800f2
+			public const int menu_about = 2131230962;
+			
+			// aapt resource value: 0x7f0800f3
+			public const int menu_exit = 2131230963;
 			
 			// aapt resource value: 0x7f080022
 			public const int middle = 2131230754;
@@ -3501,8 +3507,8 @@ namespace MatchMatch
 			// aapt resource value: 0x7f08000e
 			public const int view_offset_helper = 2131230734;
 			
-			// aapt resource value: 0x7f0800f2
-			public const int visible = 2131230962;
+			// aapt resource value: 0x7f0800f4
+			public const int visible = 2131230964;
 			
 			// aapt resource value: 0x7f0800d3
 			public const int volume_item_container = 2131230931;
@@ -3794,6 +3800,9 @@ namespace MatchMatch
 			
 			// aapt resource value: 0x7f030042
 			public const int support_simple_spinner_dropdown_item = 2130903106;
+			
+			// aapt resource value: 0x7f030043
+			public const int top_menus = 2130903107;
 			
 			static Layout()
 			{
