@@ -7,6 +7,7 @@ using Android.Graphics;
 using Android.Content.PM;
 using Xamarin.Forms;
 using Android.Views;
+using Android.Gms.Ads;
 
 namespace MatchMatch
 {
@@ -334,7 +335,22 @@ namespace MatchMatch
             Android.Widget.Button NewGame = FindViewById<Android.Widget.Button>(Resource.Id.NewGame);
             Spinner ThemePicker = FindViewById<Spinner>(Resource.Id.ThemePicker);
 
-           
+            //Ads
+            var id = "";
+            //Ad1
+            id = "ca-app-pub-5231401610731728/5064897682";
+            Android.Gms.Ads.MobileAds.Initialize(ApplicationContext, id);
+            var adView = FindViewById<AdView>(Resource.Id.adView);
+            var adRequest = new AdRequest.Builder().Build();
+            adView.LoadAd(adRequest);
+            //Ad2
+            id = "ca-app-pub-5231401610731728/9929501118";
+            Android.Gms.Ads.MobileAds.Initialize(ApplicationContext, id);
+            var adView2 = FindViewById<AdView>(Resource.Id.adView2);
+            var adRequest2 = new AdRequest.Builder().Build();
+            adView2.LoadAd(adRequest2);
+
+
 
             Android.Graphics.Color White = (Android.Graphics.Color.White);
             Android.Graphics.Color Green = (Android.Graphics.Color.Green);
@@ -351,13 +367,15 @@ namespace MatchMatch
             double fpc = fw * 100 / 20;
             fpc = Math.Round(fpc * 100) / 100;
             int SizeText = Convert.ToInt32(fpc);
-            SizeText = 42 - SizeText;
-            if (SizeText < 24)
-            {
-                SizeText = 24;
-            }
+            SizeText =  38 - SizeText;
+            //if (SizeText < 30)
+            //{
+            //    SizeText = 30;
+            //}
             int width = (int)(metric.WidthPixels / 10.3);
-            int height = (int)(metric.HeightPixels / 8);
+            int height = (int)(metric.HeightPixels / 9);
+
+
 
             T1.Text = "Pick a Theme";
             T2.Text = " ";
@@ -369,7 +387,7 @@ namespace MatchMatch
             T8.Text = " ";
             T9.Text = " ";
             T10.Text = " ";
-            T11.Text = "Set the Grid Size";
+            T11.Text = "Start a New Game";
             T12.Text = " ";
             T13.Text = " ";
             T14.Text = " ";

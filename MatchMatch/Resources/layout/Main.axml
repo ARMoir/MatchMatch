@@ -31,6 +31,13 @@
             android:id="@+id/Time1"
             android:layout_marginLeft="0.0dp" />
     </Toolbar>
+	<com.google.android.gms.ads.AdView xmlns:ads="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/adView"
+        android:layout_width="wrap_content"
+        android:layout_height="50.0dp"
+        android:layout_marginBottom="0.0dp"
+        ads:adSize="BANNER"
+        ads:adUnitId="ca-app-pub-5231401610731728/5064897682" />
     <Toolbar
         android:minHeight="?android:attr/actionBarSize"
         android:background="?android:attr/colorPrimary"
@@ -372,6 +379,13 @@
             android:layout_height="wrap_content"
             android:id="@+id/T50" />
     </Toolbar>
+	<com.google.android.gms.ads.AdView xmlns:ads="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/adView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="0.0dp"
+        ads:adSize="BANNER"
+        ads:adUnitId="ca-app-pub-5231401610731728/9929501118" />
     <Toolbar
         android:minHeight="?android:attr/actionBarSize"
         android:background="?android:attr/colorPrimary"
