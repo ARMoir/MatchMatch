@@ -13,7 +13,7 @@ namespace MatchMatch
 {
 
 
-    [Activity(Label = "MatchMatch", MainLauncher = true, Icon = "@drawable/ic_launcher", ScreenOrientation = ScreenOrientation.Portrait)]
+    [Activity(Label = "MatchMatch", MainLauncher = true, Icon = "@drawable/ic_launcher", ConfigurationChanges = Android.Content.PM.ConfigChanges.Orientation | Android.Content.PM.ConfigChanges.ScreenSize, ParentActivity = typeof(MainActivity))]
     public class MainActivity : Activity
     {
         public static List<string> Used = new List<string>();
