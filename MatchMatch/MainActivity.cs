@@ -6,6 +6,7 @@ using System;
 using Android.Graphics;
 using Android.Content.PM;
 using Xamarin.Forms;
+using Xamarin.Essentials;
 using Android.Views;
 using Android.Gms.Ads;
 
@@ -212,6 +213,7 @@ namespace MatchMatch
 
         public static Android.Graphics.Typeface Font;
         public static string FontName = "";
+        public static string HiScore;
 
         Xamarin.Forms.NavigationPage navPage = new Xamarin.Forms.NavigationPage
         {
@@ -240,10 +242,10 @@ namespace MatchMatch
 
             if (MenuItem == "About")
             {
-
+                var Version = AppInfo.VersionString;
                 Android.App.AlertDialog.Builder builder = new Android.App.AlertDialog.Builder(this);
                 builder.SetTitle("MatchMatch");
-                builder.SetMessage("Created by Alex Moir" + (Char)10 + "AlexRMoir@Gmail.com");
+                builder.SetMessage(Version + (Char)10 + "Created by Alex Moir" + (Char)10 + "Alex@Moir.pw");
                 Android.App.AlertDialog dialog = builder.Create();
                 dialog.Show();
             }
@@ -331,6 +333,8 @@ namespace MatchMatch
 
             TextView MatchesText = FindViewById<TextView>(Resource.Id.MatchesText);
             TextView MatchCount = FindViewById<TextView>(Resource.Id.MatchCount);
+            TextView HiScoreText = FindViewById<TextView>(Resource.Id.HiScoreText);
+            TextView HiScoreView = FindViewById<TextView>(Resource.Id.HiScoreView);
             Chronometer chronometer1 = FindViewById<Chronometer>(Resource.Id.Time1);
             Android.Widget.Button NewGame = FindViewById<Android.Widget.Button>(Resource.Id.NewGame);
             Spinner ThemePicker = FindViewById<Spinner>(Resource.Id.ThemePicker);
@@ -353,7 +357,9 @@ namespace MatchMatch
 
 
             Android.Graphics.Color White = (Android.Graphics.Color.White);
-            Android.Graphics.Color Green = (Android.Graphics.Color.Green);
+            Android.Graphics.Color Green = Android.Graphics.Color.ParseColor("#dbfe87");
+            Android.Graphics.Color Yellow = Android.Graphics.Color.ParseColor("#fed766");
+            Android.Graphics.Color Red = Android.Graphics.Color.ParseColor("#fe4a49");
 
             var metric = Resources.DisplayMetrics;
             int widthFull = (int)(metric.WidthPixels);
@@ -373,7 +379,7 @@ namespace MatchMatch
             //    SizeText = 30;
             //}
             int width = (int)(metric.WidthPixels / 10.3);
-            int height = (int)(metric.HeightPixels / 10);
+            int height = (int)(metric.HeightPixels / 9);
 
 
 
@@ -432,13 +438,19 @@ namespace MatchMatch
 
             chronometer1.Typeface = Font;
             chronometer1.TextSize = SizeText;
-            chronometer1.SetTextColor(White);
+            chronometer1.SetTextColor(Yellow);
             MatchesText.Typeface = Font;
             MatchesText.TextSize = SizeText;
-            MatchesText.SetTextColor(White);
+            MatchesText.SetTextColor(Yellow);
             MatchCount.Typeface = Font;
             MatchCount.TextSize = SizeText;
-            MatchCount.SetTextColor(White);
+            MatchCount.SetTextColor(Yellow);
+            HiScoreText.Typeface = Font;
+            HiScoreText.TextSize = SizeText;
+            HiScoreText.SetTextColor(Yellow);
+            HiScoreView.Typeface = Font;
+            HiScoreView.TextSize = SizeText;
+            HiScoreView.SetTextColor(Yellow);
 
 
             toolbar1.LayoutParameters.Height = height;
@@ -555,9 +567,9 @@ namespace MatchMatch
             T1.Enabled = false;
             T11.Enabled = false;
             T21.Enabled = false;
-            T1.SetTextColor(White);
-            T11.SetTextColor(White);
-            T21.SetTextColor(White);
+            T1.SetTextColor(Red);
+            T11.SetTextColor(Red);
+            T21.SetTextColor(Red);
 
 
             List<string> Themes = new List<string>();
@@ -929,10 +941,21 @@ namespace MatchMatch
                 MatchCount.Text = MatchCountV.ToString();
 
 
-
+                //Complete
                 if (MatchCount.Text == "25")
                 {
                     chronometer1.Stop();
+
+                    int NewScore = Convert.ToInt32(Math.Round(((SystemClock.ElapsedRealtime() - chronometer1.Base) / 1000.0) - 0.5));
+                    int OldScore = Convert.ToInt32(HiScoreView.Text);
+
+                    if (NewScore < OldScore || OldScore == 0)
+                    {
+                        HiScore = NewScore.ToString();
+                        Preferences.Set("HiScore", HiScore);
+                        HiScoreView.Text = HiScore.ToString();
+                        Toast.MakeText(this, HiScore + "s a New Best!", ToastLength.Long).Show();
+                    }
                 }
 
             };
@@ -1309,56 +1332,56 @@ namespace MatchMatch
                 MatchCountV = 0;
                 MatchCount.Text = MatchCountV.ToString();
 
-                T1.SetTextColor(White);
-                T2.SetTextColor(White);
-                T3.SetTextColor(White);
-                T4.SetTextColor(White);
-                T5.SetTextColor(White);
-                T6.SetTextColor(White);
-                T7.SetTextColor(White);
-                T8.SetTextColor(White);
-                T9.SetTextColor(White);
-                T10.SetTextColor(White);
-                T11.SetTextColor(White);
-                T12.SetTextColor(White);
-                T13.SetTextColor(White);
-                T14.SetTextColor(White);
-                T15.SetTextColor(White);
-                T16.SetTextColor(White);
-                T17.SetTextColor(White);
-                T18.SetTextColor(White);
-                T19.SetTextColor(White);
-                T20.SetTextColor(White);
-                T21.SetTextColor(White);
-                T22.SetTextColor(White);
-                T23.SetTextColor(White);
-                T24.SetTextColor(White);
-                T25.SetTextColor(White);
-                T26.SetTextColor(White);
-                T27.SetTextColor(White);
-                T28.SetTextColor(White);
-                T29.SetTextColor(White);
-                T30.SetTextColor(White);
-                T31.SetTextColor(White);
-                T32.SetTextColor(White);
-                T33.SetTextColor(White);
-                T34.SetTextColor(White);
-                T35.SetTextColor(White);
-                T36.SetTextColor(White);
-                T37.SetTextColor(White);
-                T38.SetTextColor(White);
-                T39.SetTextColor(White);
-                T40.SetTextColor(White);
-                T41.SetTextColor(White);
-                T42.SetTextColor(White);
-                T43.SetTextColor(White);
-                T44.SetTextColor(White);
-                T45.SetTextColor(White);
-                T46.SetTextColor(White);
-                T47.SetTextColor(White);
-                T48.SetTextColor(White);
-                T49.SetTextColor(White);
-                T50.SetTextColor(White);
+                T1.SetTextColor(Red);
+                T2.SetTextColor(Red);
+                T3.SetTextColor(Red);
+                T4.SetTextColor(Red);
+                T5.SetTextColor(Red);
+                T6.SetTextColor(Red);
+                T7.SetTextColor(Red);
+                T8.SetTextColor(Red);
+                T9.SetTextColor(Red);
+                T10.SetTextColor(Red);
+                T11.SetTextColor(Red);
+                T12.SetTextColor(Red);
+                T13.SetTextColor(Red);
+                T14.SetTextColor(Red);
+                T15.SetTextColor(Red);
+                T16.SetTextColor(Red);
+                T17.SetTextColor(Red);
+                T18.SetTextColor(Red);
+                T19.SetTextColor(Red);
+                T20.SetTextColor(Red);
+                T21.SetTextColor(Red);
+                T22.SetTextColor(Red);
+                T23.SetTextColor(Red);
+                T24.SetTextColor(Red);
+                T25.SetTextColor(Red);
+                T26.SetTextColor(Red);
+                T27.SetTextColor(Red);
+                T28.SetTextColor(Red);
+                T29.SetTextColor(Red);
+                T30.SetTextColor(Red);
+                T31.SetTextColor(Red);
+                T32.SetTextColor(Red);
+                T33.SetTextColor(Red);
+                T34.SetTextColor(Red);
+                T35.SetTextColor(Red);
+                T36.SetTextColor(Red);
+                T37.SetTextColor(Red);
+                T38.SetTextColor(Red);
+                T39.SetTextColor(Red);
+                T40.SetTextColor(Red);
+                T41.SetTextColor(Red);
+                T42.SetTextColor(Red);
+                T43.SetTextColor(Red);
+                T44.SetTextColor(Red);
+                T45.SetTextColor(Red);
+                T46.SetTextColor(Red);
+                T47.SetTextColor(Red);
+                T48.SetTextColor(Red);
+                T49.SetTextColor(Red);
+                T50.SetTextColor(Red);
             };
 
             NewGame.Click += delegate
@@ -1708,7 +1731,7 @@ namespace MatchMatch
                         Active.Clear();
                     }
                 });
-            }, null, TimeSpan.Zero, TimeSpan.FromSeconds(5));
+            }, null, TimeSpan.Zero, TimeSpan.FromSeconds(3));
 
             T1.Click += delegate
             {
