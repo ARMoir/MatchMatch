@@ -361,7 +361,7 @@ namespace MatchMatch
 
             //SizeText
             double ww = widthFull;
-            double maxW = 2960;
+            double maxW = 2960;//2960
             ww = Math.Min(ww, maxW);
             double fw = ww * (10 / maxW);
             double fpc = fw * 100 / 20;
@@ -373,7 +373,7 @@ namespace MatchMatch
             //    SizeText = 30;
             //}
             int width = (int)(metric.WidthPixels / 10.3);
-            int height = (int)(metric.HeightPixels / 9);
+            int height = (int)(metric.HeightPixels / 10);
 
 
 
