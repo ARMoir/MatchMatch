@@ -1,0 +1,89 @@
+name: Android rolling release
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: matchmatch-rolling
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android workload
+        run: dotnet workload install android
+      - name: Install Android dependencies
+        run: |
+          dotnet build MatchMatch/MatchMatch.csproj -t:InstallAndroidDependencies \
+            -f net10.0-android -p:AndroidSdkDirectory="$ANDROID_HOME" \
+            -p:JavaSdkDirectory="$JAVA_HOME" -p:AcceptAndroidSdkLicenses=True
+      - name: Build signed APK
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$KEYSTORE_BASE64" ]]; then
+            : "${STORE_PASSWORD:?Missing signing store password}"
+            : "${KEY_ALIAS:?Missing signing key alias}"
+            : "${KEY_PASSWORD:?Missing signing key password}"
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/matchmatch.keystore"
+            chmod 600 "$RUNNER_TEMP/matchmatch.keystore"
+            args+=("-p:AndroidKeyStore=true" "-p:AndroidSigningKeyStore=$RUNNER_TEMP/matchmatch.keystore" "-p:AndroidSigningKeyAlias=$KEY_ALIAS" "-p:AndroidSigningStorePass=env:STORE_PASSWORD" "-p:AndroidSigningKeyPass=env:KEY_PASSWORD")
+            echo "SIGNING_MODE=Configured signing key" >> "$GITHUB_ENV"
+          else
+            echo "SIGNING_MODE=Temporary debug signing key; reinstall may be required" >> "$GITHUB_ENV"
+          fi
+          version_code=$((6 + GITHUB_RUN_NUMBER))
+          dotnet publish MatchMatch/MatchMatch.csproj -c Release -f net10.0-android \
+            -p:ApplicationVersion="$version_code" -p:AndroidSdkDirectory="$ANDROID_HOME" \
+            -p:JavaSdkDirectory="$JAVA_HOME" "${args[@]}"
+          mapfile -t apks < <(find MatchMatch/bin/Release/net10.0-android/publish -type f -name '*-Signed.apk')
+          if [[ ${#apks[@]} -ne 1 ]]; then
+            printf 'Expected one signed universal APK, found %s\n' "${#apks[@]}"
+            exit 1
+          fi
+          mkdir -p dist
+          cp "${apks[0]}" dist/MatchMatch.apk
+          apksigner="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          "$apksigner" verify --verbose --print-certs dist/MatchMatch.apk
+          (cd dist && sha256sum MatchMatch.apk > MatchMatch.apk.sha256)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MatchMatch-Android
+          path: dist/
+          if-no-files-found: error
+      - name: Publish rolling preview
+        if: github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'MatchMatch .NET 10 Android preview\n\nCommit: %s\nBuild: %s\nSigning: %s\n\nBuild and APK signature verified; device gameplay not yet verified.\n' "$GITHUB_SHA" "$GITHUB_RUN_NUMBER" "$SIGNING_MODE" > release-notes.md
+          if gh release view rolling >/dev/null 2>&1; then
+            git tag -f rolling "$GITHUB_SHA"
+            git push origin refs/tags/rolling --force
+            gh release upload rolling dist/MatchMatch.apk dist/MatchMatch.apk.sha256 --clobber
+            gh release edit rolling --title "MatchMatch rolling Android preview" --notes-file release-notes.md --prerelease
+          else
+            gh release create rolling dist/MatchMatch.apk dist/MatchMatch.apk.sha256 --target "$GITHUB_SHA" --title "MatchMatch rolling Android preview" --notes-file release-notes.md --prerelease
+          fi
