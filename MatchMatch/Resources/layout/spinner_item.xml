@@ -3,8 +3,8 @@
         android:id="@android:id/text1"
         style="?android:attr/spinnerItemStyle"
         android:singleLine="true"
-        android:textColor="#fed766"
+        android:textColor="#D7E5ED"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
         android:ellipsize="marquee" 
-        android:typeface="monospace"/>
+        android:textSize="16sp" android:padding="10dp"/>
