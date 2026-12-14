@@ -1,71 +1,405 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true" android:background="#16232E">
-    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp" android:background="#213440" android:layout_width="match_parent" android:layout_height="wrap_content">
-        <TextView android:id="@+id/MatchesText" android:text="Matches: " android:textColor="#D7E5ED" android:textSize="14sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-        <TextView android:id="@+id/MatchCount" android:text="0" android:textColor="#96E0C9" android:textStyle="bold" android:textSize="16sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-        <Chronometer android:id="@+id/Time1" android:gravity="center" android:textColor="#D7E5ED" android:textSize="18sp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
-        <TextView android:id="@+id/HiScoreText" android:text="Best: " android:textColor="#D7E5ED" android:textSize="14sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-        <TextView android:id="@+id/HiScoreView" android:text="0" android:textColor="#96E0C9" android:textStyle="bold" android:textSize="16sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:fitsSystemWindows="true"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:theme="@style/MatchMatchTheme"
+    android:background="#16232E">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#16232E">
+        <Toolbar android:contentInsetStart="0dp" android:contentInsetEnd="0dp" android:contentInsetLeft="0dp" android:contentInsetRight="0dp" android:padding="0dp"
+            android:minHeight="?android:attr/actionBarSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/toolbar1">
+            <TextView
+                android:text="Matches: "
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/MatchesText" />
+            <TextView
+                android:text="0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/MatchCount" />
+            <TextView
+                android:text="  "
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/scoreSpacer1" />
+            <Chronometer
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/Time1"
+                android:layout_marginLeft="0.0dp" />
+            <TextView
+                android:text="  "
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/scoreSpacer2" />
+            <TextView
+                android:text="Best: "
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/HiScoreText" />
+            <TextView
+                android:text="0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/HiScoreView" />
+        </Toolbar>
+        <Toolbar
+            android:minHeight="?android:attr/actionBarSize"
+            android:minWidth="25px"
+            android:layout_width="match_parent"
+            android:layout_height="65.0dp"
+            android:id="@+id/toolbar2">
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="1"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T1" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="2"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T2" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="3"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T3" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="4"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T4" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="5"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T5" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="6"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T6" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="7"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T7" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="8"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T8" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="9"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T9" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="10"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T10" />
+        </Toolbar>
+        <Toolbar android:contentInsetStart="0dp" android:contentInsetEnd="0dp" android:contentInsetLeft="0dp" android:contentInsetRight="0dp" android:padding="0dp"
+            android:minHeight="?android:attr/actionBarSize"
+            android:layout_width="match_parent"
+            android:layout_height="35.5dp"
+            android:id="@+id/toolbar3"
+            android:layout_marginBottom="0.0dp">
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="11"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T11" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="12"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T12" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="13"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T13" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="14"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T14" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="15"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T15" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="16"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T16" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="17"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T17" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="18"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T18" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="19"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T19" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="20"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T20" />
+        </Toolbar>
+        <Toolbar android:contentInsetStart="0dp" android:contentInsetEnd="0dp" android:contentInsetLeft="0dp" android:contentInsetRight="0dp" android:padding="0dp"
+            android:minHeight="?android:attr/actionBarSize"
+            android:layout_width="match_parent"
+            android:layout_height="36.0dp"
+            android:id="@+id/toolbar4">
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="21"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T21" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="22"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T22" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="23"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T23" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="24"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T24" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="25"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T25" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="26"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T26" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="27"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T27" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="28"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T28" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="29"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T29" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="30"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T30" />
+        </Toolbar>
+        <Toolbar android:contentInsetStart="0dp" android:contentInsetEnd="0dp" android:contentInsetLeft="0dp" android:contentInsetRight="0dp" android:padding="0dp"
+            android:minHeight="?android:attr/actionBarSize"
+            android:layout_width="match_parent"
+            android:layout_height="36.5dp"
+            android:id="@+id/toolbar5">
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="31"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T31" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="32"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T32" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="33"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T33" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="34"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T34" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="35"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T35" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="36"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T36" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="37"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T37" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="38"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T38" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="39"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T39" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="40"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T40" />
+        </Toolbar>
+        <Toolbar android:contentInsetStart="0dp" android:contentInsetEnd="0dp" android:contentInsetLeft="0dp" android:contentInsetRight="0dp" android:padding="0dp"
+            android:minHeight="?android:attr/actionBarSize"
+            android:layout_width="match_parent"
+            android:layout_height="35.0dp"
+            android:id="@+id/toolbar6">
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="41"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T41" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="42"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T42" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="43"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T43" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="44"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T44" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="45"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T45" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="46"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T46" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="47"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T47" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="48"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T48" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="49"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T49" />
+            <matchmatch.GlyphTileView android:gravity="center" android:padding="0dp" android:includeFontPadding="false"
+                android:text="50"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/T50" />
+        </Toolbar>
+        <Toolbar
+            android:minHeight="?android:attr/actionBarSize"
+            android:minWidth="25px"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/toolbar8">
+            <Spinner
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/ThemePicker" />
+            <Button
+                android:text="New Game"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/NewGame" />
+        </Toolbar>
     </LinearLayout>
-    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:padding="4dp" android:fillViewport="true">
-        <LinearLayout android:orientation="vertical" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content">
-            <TextView android:id="@+id/intro" android:text="Pick a theme.\nStart a new game.\nFind all the matches!" android:textColor="#D7E5ED" android:gravity="center" android:textSize="22sp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-            <LinearLayout android:id="@+id/board" android:orientation="vertical" android:gravity="center" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
-            <TextView android:id="@+id/T1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T11" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T12" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T13" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T14" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T15" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T16" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T17" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T18" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T19" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T20" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T21" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T22" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T23" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T24" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T25" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T26" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T27" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T28" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T29" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T30" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T31" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T32" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T33" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T34" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T35" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T36" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T37" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T38" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T39" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T40" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T41" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T42" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T43" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T44" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T45" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T46" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T47" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T48" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T49" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            <TextView android:id="@+id/T50" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false" android:singleLine="true" android:background="@drawable/tile_hidden" />
-            </LinearLayout>
-        </LinearLayout>
-    </ScrollView>
-    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:padding="6dp" android:background="#213440" android:layout_width="match_parent" android:layout_height="wrap_content">
-        <Spinner android:id="@+id/ThemePicker" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"/>
-        <Button android:id="@+id/NewGame" android:text="New Game" android:textColor="#152B2E" android:backgroundTint="#96E0C9" android:layout_width="wrap_content" android:layout_height="48dp"/>
-    </LinearLayout>
-</LinearLayout>
+</ScrollView>

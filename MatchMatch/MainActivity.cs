@@ -317,6 +317,13 @@ namespace MatchMatch
             TextView T49 = FindViewById<TextView>(Resource.Id.T49);
             TextView T50 = FindViewById<TextView>(Resource.Id.T50);
 
+            Toolbar toolbar1 = FindViewById<Toolbar>(Resource.Id.toolbar1);
+            Toolbar toolbar2 = FindViewById<Toolbar>(Resource.Id.toolbar2);
+            Toolbar toolbar3 = FindViewById<Toolbar>(Resource.Id.toolbar3);
+            Toolbar toolbar4 = FindViewById<Toolbar>(Resource.Id.toolbar4);
+            Toolbar toolbar5 = FindViewById<Toolbar>(Resource.Id.toolbar5);
+            Toolbar toolbar6 = FindViewById<Toolbar>(Resource.Id.toolbar6);
+
             TextView MatchesText = FindViewById<TextView>(Resource.Id.MatchesText);
             TextView MatchCount = FindViewById<TextView>(Resource.Id.MatchCount);
             TextView HiScoreText = FindViewById<TextView>(Resource.Id.HiScoreText);
@@ -329,85 +336,135 @@ namespace MatchMatch
 
 
 
-            // Visual layout only: retain the original 50 tile views and click handlers.
-            Color Hidden = Color.ParseColor("#B9CDD8");
-            Color Revealed = Color.ParseColor("#F4DFB7");
-            Color Matched = Color.ParseColor("#96E0C9");
+            Android.Graphics.Color White = (Android.Graphics.Color.White);
+            Android.Graphics.Color Green = Android.Graphics.Color.ParseColor("#96E0C9");
+            Android.Graphics.Color Yellow = Android.Graphics.Color.ParseColor("#D7E5ED");
+            Android.Graphics.Color Red = Android.Graphics.Color.ParseColor("#E9D3A9");
+
+            // Preserve the original five rows of ten tiles.
             var scroll = FindViewById<ScrollView>(Resource.Id.scroll);
-            var board = FindViewById<LinearLayout>(Resource.Id.board);
-            var intro = FindViewById<TextView>(Resource.Id.intro);
-            TextView[] tiles = { T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50 };
-            int columns = 0, lastWidth = 0, lastHeight = 0;
+            TextView[] tileViews = { T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49, T50 };
+            Toolbar[] tileRows = { toolbar2, toolbar3, toolbar4, toolbar5, toolbar6 };
             bool gameStarted = false;
-            int Dp(float value) => Math.Max(1, (int)Math.Round(value * Resources.DisplayMetrics.Density));
+            int previousWidth = -1, previousHeight = -1;
+            int Dp(float n) => Math.Max(1, (int)Math.Round(n * Resources.DisplayMetrics.Density));
+            float SizeText = 16;
 
-            void FitBoard()
+            void SizeBoard()
             {
-                if (!gameStarted || scroll.Width <= 0 || scroll.Height <= 0) return;
-                int nextColumns = Resources.Configuration.Orientation == Android.Content.Res.Orientation.Landscape ? 10 : 5;
-                int rows = tiles.Length / nextColumns;
-                int gap = Dp(2);
-                int availableWidth = scroll.Width - scroll.PaddingLeft - scroll.PaddingRight;
-                int availableHeight = scroll.Height - scroll.PaddingTop - scroll.PaddingBottom;
-                if (columns == nextColumns && lastWidth == availableWidth && lastHeight == availableHeight) return;
-                int cellWidth = Math.Max(1, availableWidth / nextColumns - 2 * gap);
-                int cellHeight = Math.Min(cellWidth, Math.Max(Dp(48), availableHeight / rows - 2 * gap));
-                if (columns != nextColumns)
-                {
-                    foreach (var tile in tiles)
-                        (tile.Parent as ViewGroup)?.RemoveView(tile);
-                    board.RemoveAllViews();
-                    for (int row = 0; row < rows; row++)
-                    {
-                        var line = new LinearLayout(this) { Orientation = Android.Widget.Orientation.Horizontal };
-                        line.SetGravity(GravityFlags.Center);
-                        board.AddView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent));
-                        for (int col = 0; col < nextColumns; col++)
-                            line.AddView(tiles[row * nextColumns + col], new LinearLayout.LayoutParams(cellWidth, cellHeight));
-                    }
-                    columns = nextColumns;
-                }
-                lastWidth = availableWidth;
-                lastHeight = availableHeight;
+                var metrics = Resources.DisplayMetrics;
+                int availableWidth = scroll.Width > 0
+                    ? scroll.Width - scroll.PaddingLeft - scroll.PaddingRight
+                    : metrics.WidthPixels;
+                int availableHeight = metrics.HeightPixels;
+                if (availableWidth <= 0 || availableHeight <= 0) return;
+                if (availableWidth == previousWidth && availableHeight == previousHeight) return;
+                previousWidth = availableWidth;
+                previousHeight = availableHeight;
 
-                // Fit the largest glyph in the selected theme, not an arbitrary screen-pixel formula.
-                float maxWidth = 1, maxHeight = 1;
-                using (var paint = new Paint(tiles[0].Paint))
-                using (var bounds = new Rect())
+                int width = Math.Max(1, availableWidth / 10);
+                int height = Math.Max(Dp(32), availableHeight / 9);
+                foreach (var row in tileRows)
                 {
-                    paint.TextSize = 100;
-                    var metrics = paint.GetFontMetrics();
-                    maxHeight = Math.Max(maxHeight, metrics.Descent - metrics.Ascent);
-                    for (int i = 0; i <= 25; i++)
-                    {
-                        string glyph = i == 0 ? Back : GetTile(i);
-                        paint.GetTextBounds(glyph, 0, glyph.Length, bounds);
-                        maxWidth = Math.Max(maxWidth, Math.Max(paint.MeasureText(glyph), bounds.Width()));
-                        maxHeight = Math.Max(maxHeight, bounds.Height());
-                    }
+                    var lp = row.LayoutParameters;
+                    lp.Height = height;
+                    row.LayoutParameters = lp;
                 }
-                float glyphSize = Math.Max(1, 100 * Math.Min((cellWidth - Dp(4)) / maxWidth, (cellHeight - Dp(4)) / maxHeight));
-                foreach (var tile in tiles)
+                for (int i = 0; i < tileViews.Length; i++)
                 {
-                    var lp = (LinearLayout.LayoutParams)tile.LayoutParameters;
-                    lp.Width = cellWidth;
-                    lp.Height = cellHeight;
-                    lp.SetMargins(gap, gap, gap, gap);
+                    var tile = tileViews[i];
+                    var lp = tile.LayoutParameters;
+                    lp.Width = !gameStarted && i < 30
+                        ? (i % 10 == 0 ? availableWidth : 0)
+                        : width;
+                    lp.Height = height;
                     tile.LayoutParameters = lp;
-                    tile.SetTextSize(Android.Util.ComplexUnitType.Px, glyphSize);
+                    tile.Invalidate();
                 }
+                float scoreSize = Math.Min(18f, Math.Max(12f, availableWidth / metrics.Density / 22f));
+                foreach (var label in new TextView[] { MatchesText, MatchCount, chronometer1, HiScoreText, HiScoreView })
+                    label.TextSize = scoreSize;
             }
 
-            foreach (var tile in tiles)
+            T1.Text = "Pick a Theme";
+            T2.Text = " ";
+            T3.Text = " ";
+            T4.Text = " ";
+            T5.Text = " ";
+            T6.Text = " ";
+            T7.Text = " ";
+            T8.Text = " ";
+            T9.Text = " ";
+            T10.Text = " ";
+            T11.Text = "Start a New Game";
+            T12.Text = " ";
+            T13.Text = " ";
+            T14.Text = " ";
+            T15.Text = " ";
+            T16.Text = " ";
+            T17.Text = " ";
+            T18.Text = " ";
+            T19.Text = " ";
+            T20.Text = " ";
+            T21.Text = "Find All the Matches";
+            T22.Text = " ";
+            T23.Text = " ";
+            T24.Text = " ";
+            T25.Text = " ";
+            T26.Text = " ";
+            T27.Text = " ";
+            T28.Text = " ";
+            T29.Text = " ";
+            T30.Text = " ";
+            T31.Text = " ";
+            T32.Text = " ";
+            T33.Text = " ";
+            T34.Text = " ";
+            T35.Text = " ";
+            T36.Text = " ";
+            T37.Text = " ";
+            T38.Text = " ";
+            T39.Text = " ";
+            T40.Text = " ";
+            T41.Text = " ";
+            T42.Text = " ";
+            T43.Text = " ";
+            T44.Text = " ";
+            T45.Text = " ";
+            T46.Text = " ";
+            T47.Text = " ";
+            T48.Text = " ";
+            T49.Text = " ";
+            T50.Text = " ";
+
+
+
+            chronometer1.Typeface = Font;
+            chronometer1.TextSize = SizeText;
+            chronometer1.SetTextColor(Yellow);
+            MatchesText.Typeface = Font;
+            MatchesText.TextSize = SizeText;
+            MatchesText.SetTextColor(Yellow);
+            MatchCount.Typeface = Font;
+            MatchCount.TextSize = SizeText;
+            MatchCount.SetTextColor(Yellow);
+            HiScoreText.Typeface = Font;
+            HiScoreText.TextSize = SizeText;
+            HiScoreText.SetTextColor(Yellow);
+            HiScoreView.Typeface = Font;
+            HiScoreView.TextSize = SizeText;
+            HiScoreView.SetTextColor(Yellow);
+
+
+            foreach (var tile in tileViews)
             {
                 tile.Enabled = false;
-                tile.Text = "";
-                tile.SetTextColor(Hidden);
+                tile.SetTextColor(Red);
             }
-            // Reload the existing saved score; the original code only wrote it.
             string savedBest = Android.Preferences.PreferenceManager.GetDefaultSharedPreferences(this).GetString("HiScore", "0");
             HiScoreView.Text = int.TryParse(savedBest, out int best) && best >= 0 ? best.ToString() : "0";
-            scroll.LayoutChange += (sender, args) => FitBoard();
+            SizeBoard();
+            scroll.LayoutChange += (sender, args) => SizeBoard();
 
             List<string> Themes = new List<string>();
             Themes.Add("Mahjong");
@@ -427,8 +484,7 @@ namespace MatchMatch
                 if (T1B == true & T1M == false)
                 {
                     T1.Enabled = false;
-                    T1.SetTextColor(Matched);
-                    T1.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T1.SetTextColor(Green);
                     T1M = true;
                     MatchCountV = MatchCountV + .5;
 
@@ -436,392 +492,343 @@ namespace MatchMatch
                 if (T2B == true & T2M == false)
                 {
                     T2.Enabled = false;
-                    T2.SetTextColor(Matched);
-                    T2.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T2.SetTextColor(Green);
                     T2M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T3B == true & T3M == false)
                 {
                     T3.Enabled = false;
-                    T3.SetTextColor(Matched);
-                    T3.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T3.SetTextColor(Green);
                     T3M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T4B == true & T4M == false)
                 {
                     T4.Enabled = false;
-                    T4.SetTextColor(Matched);
-                    T4.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T4.SetTextColor(Green);
                     T4M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T5B == true & T5M == false)
                 {
                     T5.Enabled = false;
-                    T5.SetTextColor(Matched);
-                    T5.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T5.SetTextColor(Green);
                     T5M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T6B == true & T6M == false)
                 {
                     T6.Enabled = false;
-                    T6.SetTextColor(Matched);
-                    T6.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T6.SetTextColor(Green);
                     T6M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T7B == true & T7M == false)
                 {
                     T7.Enabled = false;
-                    T7.SetTextColor(Matched);
-                    T7.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T7.SetTextColor(Green);
                     T7M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T8B == true & T8M == false)
                 {
                     T8.Enabled = false;
-                    T8.SetTextColor(Matched);
-                    T8.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T8.SetTextColor(Green);
                     T8M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T9B == true & T9M == false)
                 {
                     T9.Enabled = false;
-                    T9.SetTextColor(Matched);
-                    T9.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T9.SetTextColor(Green);
                     T9M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T10B == true & T10M == false)
                 {
                     T10.Enabled = false;
-                    T10.SetTextColor(Matched);
-                    T10.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T10.SetTextColor(Green);
                     T10M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T11B == true & T11M == false)
                 {
                     T11.Enabled = false;
-                    T11.SetTextColor(Matched);
-                    T11.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T11.SetTextColor(Green);
                     T11M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T12B == true & T12M == false)
                 {
                     T12.Enabled = false;
-                    T12.SetTextColor(Matched);
-                    T12.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T12.SetTextColor(Green);
                     T12M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T13B == true & T13M == false)
                 {
                     T13.Enabled = false;
-                    T13.SetTextColor(Matched);
-                    T13.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T13.SetTextColor(Green);
                     T13M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T14B == true & T14M == false)
                 {
                     T14.Enabled = false;
-                    T14.SetTextColor(Matched);
-                    T14.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T14.SetTextColor(Green);
                     T14M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T15B == true & T15M == false)
                 {
                     T15.Enabled = false;
-                    T15.SetTextColor(Matched);
-                    T15.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T15.SetTextColor(Green);
                     T15M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T16B == true & T16M == false)
                 {
                     T16.Enabled = false;
-                    T16.SetTextColor(Matched);
-                    T16.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T16.SetTextColor(Green);
                     T16M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T17B == true & T17M == false)
                 {
                     T17.Enabled = false;
-                    T17.SetTextColor(Matched);
-                    T17.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T17.SetTextColor(Green);
                     T17M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T18B == true & T18M == false)
                 {
                     T18.Enabled = false;
-                    T18.SetTextColor(Matched);
-                    T18.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T18.SetTextColor(Green);
                     T18M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T19B == true & T19M == false)
                 {
                     T19.Enabled = false;
-                    T19.SetTextColor(Matched);
-                    T19.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T19.SetTextColor(Green);
                     T19M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T20B == true & T20M == false)
                 {
                     T20.Enabled = false;
-                    T20.SetTextColor(Matched);
-                    T20.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T20.SetTextColor(Green);
                     T20M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T21B == true & T21M == false)
                 {
                     T21.Enabled = false;
-                    T21.SetTextColor(Matched);
-                    T21.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T21.SetTextColor(Green);
                     T21M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T22B == true & T22M == false)
                 {
                     T22.Enabled = false;
-                    T22.SetTextColor(Matched);
-                    T22.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T22.SetTextColor(Green);
                     T22M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T23B == true & T23M == false)
                 {
                     T23.Enabled = false;
-                    T23.SetTextColor(Matched);
-                    T23.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T23.SetTextColor(Green);
                     T23M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T24B == true & T24M == false)
                 {
                     T24.Enabled = false;
-                    T24.SetTextColor(Matched);
-                    T24.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T24.SetTextColor(Green);
                     T24M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T25B == true & T25M == false)
                 {
                     T25.Enabled = false;
-                    T25.SetTextColor(Matched);
-                    T25.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T25.SetTextColor(Green);
                     T25M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T26B == true & T26M == false)
                 {
                     T26.Enabled = false;
-                    T26.SetTextColor(Matched);
-                    T26.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T26.SetTextColor(Green);
                     T26M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T27B == true & T27M == false)
                 {
                     T27.Enabled = false;
-                    T27.SetTextColor(Matched);
-                    T27.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T27.SetTextColor(Green);
                     T27M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T28B == true & T28M == false)
                 {
                     T28.Enabled = false;
-                    T28.SetTextColor(Matched);
-                    T28.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T28.SetTextColor(Green);
                     T28M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T29B == true & T29M == false)
                 {
                     T29.Enabled = false;
-                    T29.SetTextColor(Matched);
-                    T29.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T29.SetTextColor(Green);
                     T29M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T30B == true & T30M == false)
                 {
                     T30.Enabled = false;
-                    T30.SetTextColor(Matched);
-                    T30.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T30.SetTextColor(Green);
                     T30M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T31B == true & T31M == false)
                 {
                     T31.Enabled = false;
-                    T31.SetTextColor(Matched);
-                    T31.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T31.SetTextColor(Green);
                     T31M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T32B == true & T32M == false)
                 {
                     T32.Enabled = false;
-                    T32.SetTextColor(Matched);
-                    T32.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T32.SetTextColor(Green);
                     T32M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T33B == true & T33M == false)
                 {
                     T33.Enabled = false;
-                    T33.SetTextColor(Matched);
-                    T33.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T33.SetTextColor(Green);
                     T33M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T34B == true & T34M == false)
                 {
                     T34.Enabled = false;
-                    T34.SetTextColor(Matched);
-                    T34.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T34.SetTextColor(Green);
                     T34M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T35B == true & T35M == false)
                 {
                     T35.Enabled = false;
-                    T35.SetTextColor(Matched);
-                    T35.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T35.SetTextColor(Green);
                     T35M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T36B == true & T36M == false)
                 {
                     T36.Enabled = false;
-                    T36.SetTextColor(Matched);
-                    T36.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T36.SetTextColor(Green);
                     T36M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T37B == true & T37M == false)
                 {
                     T37.Enabled = false;
-                    T37.SetTextColor(Matched);
-                    T37.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T37.SetTextColor(Green);
                     T37M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T38B == true & T38M == false)
                 {
                     T38.Enabled = false;
-                    T38.SetTextColor(Matched);
-                    T38.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T38.SetTextColor(Green);
                     T38M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T39B == true & T39M == false)
                 {
                     T39.Enabled = false;
-                    T39.SetTextColor(Matched);
-                    T39.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T39.SetTextColor(Green);
                     T39M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T40B == true & T40M == false)
                 {
                     T40.Enabled = false;
-                    T40.SetTextColor(Matched);
-                    T40.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T40.SetTextColor(Green);
                     T40M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T41B == true & T41M == false)
                 {
                     T41.Enabled = false;
-                    T41.SetTextColor(Matched);
-                    T41.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T41.SetTextColor(Green);
                     T41M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T42B == true & T42M == false)
                 {
                     T42.Enabled = false;
-                    T42.SetTextColor(Matched);
-                    T42.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T42.SetTextColor(Green);
                     T42M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T43B == true & T43M == false)
                 {
                     T43.Enabled = false;
-                    T43.SetTextColor(Matched);
-                    T43.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T43.SetTextColor(Green);
                     T43M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T44B == true & T44M == false)
                 {
                     T44.Enabled = false;
-                    T44.SetTextColor(Matched);
-                    T44.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T44.SetTextColor(Green);
                     T44M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T45B == true & T45M == false)
                 {
                     T45.Enabled = false;
-                    T45.SetTextColor(Matched);
-                    T45.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T45.SetTextColor(Green);
                     T45M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T46B == true & T46M == false)
                 {
                     T46.Enabled = false;
-                    T46.SetTextColor(Matched);
-                    T46.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T46.SetTextColor(Green);
                     T46M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T47B == true & T47M == false)
                 {
                     T47.Enabled = false;
-                    T47.SetTextColor(Matched);
-                    T47.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T47.SetTextColor(Green);
                     T47M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T48B == true & T48M == false)
                 {
                     T48.Enabled = false;
-                    T48.SetTextColor(Matched);
-                    T48.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T48.SetTextColor(Green);
                     T48M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T49B == true & T49M == false)
                 {
                     T49.Enabled = false;
-                    T49.SetTextColor(Matched);
-                    T49.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T49.SetTextColor(Green);
                     T49M = true;
                     MatchCountV = MatchCountV + .5;
                 }
                 if (T50B == true & T50M == false)
                 {
                     T50.Enabled = false;
-                    T50.SetTextColor(Matched);
-                    T50.SetBackgroundResource(Resource.Drawable.tile_matched);
+                    T50.SetTextColor(Green);
                     T50M = true;
                     MatchCountV = MatchCountV + .5;
                 }
@@ -857,400 +864,300 @@ namespace MatchMatch
                     T1.Enabled = true;
                     T1B = false;
                     T1.Text = Back;
-                    T1.SetTextColor(Hidden);
-                    T1.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T2B == true & T2M == false)
                 {
                     T2.Enabled = true;
                     T2B = false;
                     T2.Text = Back;
-                    T2.SetTextColor(Hidden);
-                    T2.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T3B == true & T3M == false)
                 {
                     T3.Enabled = true;
                     T3B = false;
                     T3.Text = Back;
-                    T3.SetTextColor(Hidden);
-                    T3.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T4B == true & T4M == false)
                 {
                     T4.Enabled = true;
                     T4B = false;
                     T4.Text = Back;
-                    T4.SetTextColor(Hidden);
-                    T4.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T5B == true & T5M == false)
                 {
                     T5.Enabled = true;
                     T5B = false;
                     T5.Text = Back;
-                    T5.SetTextColor(Hidden);
-                    T5.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T6B == true & T6M == false)
                 {
                     T6.Enabled = true;
                     T6B = false;
                     T6.Text = Back;
-                    T6.SetTextColor(Hidden);
-                    T6.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T7B == true & T7M == false)
                 {
                     T7.Enabled = true;
                     T7B = false;
                     T7.Text = Back;
-                    T7.SetTextColor(Hidden);
-                    T7.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T8B == true & T8M == false)
                 {
                     T8.Enabled = true;
                     T8B = false;
                     T8.Text = Back;
-                    T8.SetTextColor(Hidden);
-                    T8.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T9B == true & T9M == false)
                 {
                     T9.Enabled = true;
                     T9B = false;
                     T9.Text = Back;
-                    T9.SetTextColor(Hidden);
-                    T9.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T10B == true & T10M == false)
                 {
                     T10.Enabled = true;
                     T10B = false;
                     T10.Text = Back;
-                    T10.SetTextColor(Hidden);
-                    T10.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T11B == true & T11M == false)
                 {
                     T11.Enabled = true;
                     T11B = false;
                     T11.Text = Back;
-                    T11.SetTextColor(Hidden);
-                    T11.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T12B == true & T12M == false)
                 {
                     T12.Enabled = true;
                     T12B = false;
                     T12.Text = Back;
-                    T12.SetTextColor(Hidden);
-                    T12.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T13B == true & T13M == false)
                 {
                     T13.Enabled = true;
                     T13B = false;
                     T13.Text = Back;
-                    T13.SetTextColor(Hidden);
-                    T13.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T14B == true & T14M == false)
                 {
                     T14.Enabled = true;
                     T14B = false;
                     T14.Text = Back;
-                    T14.SetTextColor(Hidden);
-                    T14.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T15B == true & T15M == false)
                 {
                     T15.Enabled = true;
                     T15B = false;
                     T15.Text = Back;
-                    T15.SetTextColor(Hidden);
-                    T15.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T16B == true & T16M == false)
                 {
                     T16.Enabled = true;
                     T16B = false;
                     T16.Text = Back;
-                    T16.SetTextColor(Hidden);
-                    T16.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T17B == true & T17M == false)
                 {
                     T17.Enabled = true;
                     T17B = false;
                     T17.Text = Back;
-                    T17.SetTextColor(Hidden);
-                    T17.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T18B == true & T18M == false)
                 {
                     T18.Enabled = true;
                     T18B = false;
                     T18.Text = Back;
-                    T18.SetTextColor(Hidden);
-                    T18.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T19B == true & T19M == false)
                 {
                     T19.Enabled = true;
                     T19B = false;
                     T19.Text = Back;
-                    T19.SetTextColor(Hidden);
-                    T19.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T20B == true & T20M == false)
                 {
                     T20.Enabled = true;
                     T20B = false;
                     T20.Text = Back;
-                    T20.SetTextColor(Hidden);
-                    T20.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T21B == true & T21M == false)
                 {
                     T21.Enabled = true;
                     T21B = false;
                     T21.Text = Back;
-                    T21.SetTextColor(Hidden);
-                    T21.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T22B == true & T22M == false)
                 {
                     T22.Enabled = true;
                     T22B = false;
                     T22.Text = Back;
-                    T22.SetTextColor(Hidden);
-                    T22.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T23B == true & T23M == false)
                 {
                     T23.Enabled = true;
                     T23B = false;
                     T23.Text = Back;
-                    T23.SetTextColor(Hidden);
-                    T23.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T24B == true & T24M == false)
                 {
                     T24.Enabled = true;
                     T24B = false;
                     T24.Text = Back;
-                    T24.SetTextColor(Hidden);
-                    T24.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T25B == true & T25M == false)
                 {
                     T25.Enabled = true;
                     T25B = false;
                     T25.Text = Back;
-                    T25.SetTextColor(Hidden);
-                    T25.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T26B == true & T26M == false)
                 {
                     T26.Enabled = true;
                     T26B = false;
                     T26.Text = Back;
-                    T26.SetTextColor(Hidden);
-                    T26.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T27B == true & T27M == false)
                 {
                     T27.Enabled = true;
                     T27B = false;
                     T27.Text = Back;
-                    T27.SetTextColor(Hidden);
-                    T27.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T28B == true & T28M == false)
                 {
                     T28.Enabled = true;
                     T28B = false;
                     T28.Text = Back;
-                    T28.SetTextColor(Hidden);
-                    T28.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T29B == true & T29M == false)
                 {
                     T29.Enabled = true;
                     T29B = false;
                     T29.Text = Back;
-                    T29.SetTextColor(Hidden);
-                    T29.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T30B == true & T30M == false)
                 {
                     T30.Enabled = true;
                     T30B = false;
                     T30.Text = Back;
-                    T30.SetTextColor(Hidden);
-                    T30.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T31B == true & T31M == false)
                 {
                     T31.Enabled = true;
                     T31B = false;
                     T31.Text = Back;
-                    T31.SetTextColor(Hidden);
-                    T31.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T32B == true & T32M == false)
                 {
                     T32.Enabled = true;
                     T32B = false;
                     T32.Text = Back;
-                    T32.SetTextColor(Hidden);
-                    T32.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T33B == true & T33M == false)
                 {
                     T33.Enabled = true;
                     T33B = false;
                     T33.Text = Back;
-                    T33.SetTextColor(Hidden);
-                    T33.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T34B == true & T34M == false)
                 {
                     T34.Enabled = true;
                     T34B = false;
                     T34.Text = Back;
-                    T34.SetTextColor(Hidden);
-                    T34.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T35B == true & T35M == false)
                 {
                     T35.Enabled = true;
                     T35B = false;
                     T35.Text = Back;
-                    T35.SetTextColor(Hidden);
-                    T35.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T36B == true & T36M == false)
                 {
                     T36.Enabled = true;
                     T36B = false;
                     T36.Text = Back;
-                    T36.SetTextColor(Hidden);
-                    T36.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T37B == true & T37M == false)
                 {
                     T37.Enabled = true;
                     T37B = false;
                     T37.Text = Back;
-                    T37.SetTextColor(Hidden);
-                    T37.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T38B == true & T38M == false)
                 {
                     T38.Enabled = true;
                     T38B = false;
                     T38.Text = Back;
-                    T38.SetTextColor(Hidden);
-                    T38.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T39B == true & T39M == false)
                 {
                     T39.Enabled = true;
                     T39B = false;
                     T39.Text = Back;
-                    T39.SetTextColor(Hidden);
-                    T39.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T40B == true & T40M == false)
                 {
                     T40.Enabled = true;
                     T40B = false;
                     T40.Text = Back;
-                    T40.SetTextColor(Hidden);
-                    T40.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T41B == true & T41M == false)
                 {
                     T41.Enabled = true;
                     T41B = false;
                     T41.Text = Back;
-                    T41.SetTextColor(Hidden);
-                    T41.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T42B == true & T42M == false)
                 {
                     T42.Enabled = true;
                     T42B = false;
                     T42.Text = Back;
-                    T42.SetTextColor(Hidden);
-                    T42.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T43B == true & T43M == false)
                 {
                     T43.Enabled = true;
                     T43B = false;
                     T43.Text = Back;
-                    T43.SetTextColor(Hidden);
-                    T43.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T44B == true & T44M == false)
                 {
                     T44.Enabled = true;
                     T44B = false;
                     T44.Text = Back;
-                    T44.SetTextColor(Hidden);
-                    T44.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T45B == true & T45M == false)
                 {
                     T45.Enabled = true;
                     T45B = false;
                     T45.Text = Back;
-                    T45.SetTextColor(Hidden);
-                    T45.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T46B == true & T46M == false)
                 {
                     T46.Enabled = true;
                     T46B = false;
                     T46.Text = Back;
-                    T46.SetTextColor(Hidden);
-                    T46.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T47B == true & T47M == false)
                 {
                     T47.Enabled = true;
                     T47B = false;
                     T47.Text = Back;
-                    T47.SetTextColor(Hidden);
-                    T47.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T48B == true & T48M == false)
                 {
                     T48.Enabled = true;
                     T48B = false;
                     T48.Text = Back;
-                    T48.SetTextColor(Hidden);
-                    T48.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T49B == true & T49M == false)
                 {
                     T49.Enabled = true;
                     T49B = false;
                     T49.Text = Back;
-                    T49.SetTextColor(Hidden);
-                    T49.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
                 if (T50B == true & T50M == false)
                 {
                     T50.Enabled = true;
                     T50B = false;
                     T50.Text = Back;
-                    T50.SetTextColor(Hidden);
-                    T50.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 }
             };
 
@@ -1320,106 +1227,56 @@ namespace MatchMatch
                 MatchCountV = 0;
                 MatchCount.Text = MatchCountV.ToString();
 
-                T1.SetTextColor(Hidden);
-                T1.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T2.SetTextColor(Hidden);
-                T2.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T3.SetTextColor(Hidden);
-                T3.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T4.SetTextColor(Hidden);
-                T4.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T5.SetTextColor(Hidden);
-                T5.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T6.SetTextColor(Hidden);
-                T6.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T7.SetTextColor(Hidden);
-                T7.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T8.SetTextColor(Hidden);
-                T8.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T9.SetTextColor(Hidden);
-                T9.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T10.SetTextColor(Hidden);
-                T10.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T11.SetTextColor(Hidden);
-                T11.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T12.SetTextColor(Hidden);
-                T12.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T13.SetTextColor(Hidden);
-                T13.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T14.SetTextColor(Hidden);
-                T14.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T15.SetTextColor(Hidden);
-                T15.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T16.SetTextColor(Hidden);
-                T16.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T17.SetTextColor(Hidden);
-                T17.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T18.SetTextColor(Hidden);
-                T18.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T19.SetTextColor(Hidden);
-                T19.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T20.SetTextColor(Hidden);
-                T20.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T21.SetTextColor(Hidden);
-                T21.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T22.SetTextColor(Hidden);
-                T22.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T23.SetTextColor(Hidden);
-                T23.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T24.SetTextColor(Hidden);
-                T24.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T25.SetTextColor(Hidden);
-                T25.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T26.SetTextColor(Hidden);
-                T26.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T27.SetTextColor(Hidden);
-                T27.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T28.SetTextColor(Hidden);
-                T28.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T29.SetTextColor(Hidden);
-                T29.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T30.SetTextColor(Hidden);
-                T30.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T31.SetTextColor(Hidden);
-                T31.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T32.SetTextColor(Hidden);
-                T32.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T33.SetTextColor(Hidden);
-                T33.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T34.SetTextColor(Hidden);
-                T34.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T35.SetTextColor(Hidden);
-                T35.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T36.SetTextColor(Hidden);
-                T36.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T37.SetTextColor(Hidden);
-                T37.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T38.SetTextColor(Hidden);
-                T38.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T39.SetTextColor(Hidden);
-                T39.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T40.SetTextColor(Hidden);
-                T40.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T41.SetTextColor(Hidden);
-                T41.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T42.SetTextColor(Hidden);
-                T42.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T43.SetTextColor(Hidden);
-                T43.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T44.SetTextColor(Hidden);
-                T44.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T45.SetTextColor(Hidden);
-                T45.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T46.SetTextColor(Hidden);
-                T46.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T47.SetTextColor(Hidden);
-                T47.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T48.SetTextColor(Hidden);
-                T48.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T49.SetTextColor(Hidden);
-                T49.SetBackgroundResource(Resource.Drawable.tile_hidden);
-                T50.SetTextColor(Hidden);
-                T50.SetBackgroundResource(Resource.Drawable.tile_hidden);
+                T1.SetTextColor(Red);
+                T2.SetTextColor(Red);
+                T3.SetTextColor(Red);
+                T4.SetTextColor(Red);
+                T5.SetTextColor(Red);
+                T6.SetTextColor(Red);
+                T7.SetTextColor(Red);
+                T8.SetTextColor(Red);
+                T9.SetTextColor(Red);
+                T10.SetTextColor(Red);
+                T11.SetTextColor(Red);
+                T12.SetTextColor(Red);
+                T13.SetTextColor(Red);
+                T14.SetTextColor(Red);
+                T15.SetTextColor(Red);
+                T16.SetTextColor(Red);
+                T17.SetTextColor(Red);
+                T18.SetTextColor(Red);
+                T19.SetTextColor(Red);
+                T20.SetTextColor(Red);
+                T21.SetTextColor(Red);
+                T22.SetTextColor(Red);
+                T23.SetTextColor(Red);
+                T24.SetTextColor(Red);
+                T25.SetTextColor(Red);
+                T26.SetTextColor(Red);
+                T27.SetTextColor(Red);
+                T28.SetTextColor(Red);
+                T29.SetTextColor(Red);
+                T30.SetTextColor(Red);
+                T31.SetTextColor(Red);
+                T32.SetTextColor(Red);
+                T33.SetTextColor(Red);
+                T34.SetTextColor(Red);
+                T35.SetTextColor(Red);
+                T36.SetTextColor(Red);
+                T37.SetTextColor(Red);
+                T38.SetTextColor(Red);
+                T39.SetTextColor(Red);
+                T40.SetTextColor(Red);
+                T41.SetTextColor(Red);
+                T42.SetTextColor(Red);
+                T43.SetTextColor(Red);
+                T44.SetTextColor(Red);
+                T45.SetTextColor(Red);
+                T46.SetTextColor(Red);
+                T47.SetTextColor(Red);
+                T48.SetTextColor(Red);
+                T49.SetTextColor(Red);
+                T50.SetTextColor(Red);
             };
 
             NewGame.Click += delegate
@@ -1427,21 +1284,30 @@ namespace MatchMatch
 
                 SetTheme(ThemePicker.SelectedItem.ToString());
 
+                T1.Enabled = true;
+                T11.Enabled = true;
+                T21.Enabled = true;
+
                 Clean();
 
-                Font = Android.Graphics.Typeface.CreateFromAsset(Assets,
-                    FontName == "emoji" ? "NotoEmoji.ttf" : "NotoSansSymbols2-Regular.ttf");
-                foreach (var tile in tiles)
+
+            if (FontName == "symbols")
+            {
+                Font = Android.Graphics.Typeface.CreateFromAsset(Assets, "NotoSansSymbols2-Regular.ttf");
+            }
+            if (FontName == "emoji")
+            {
+                Font = Android.Graphics.Typeface.CreateFromAsset(Assets, "NotoEmoji.ttf");
+            }
+
+                foreach (var tile in tileViews)
                 {
                     tile.Enabled = true;
                     tile.Typeface = Font;
                 }
                 gameStarted = true;
-                intro.Visibility = ViewStates.Gone;
-                board.Visibility = ViewStates.Visible;
-                lastWidth = 0;
-                FitBoard();
-                scroll.Post(() => FitBoard());
+                previousWidth = -1;
+                SizeBoard();
 
             T1V = 0;
             T2V = 0;
@@ -1495,155 +1361,55 @@ namespace MatchMatch
             T50V = 0;
 
                 T1.Text = Back;
-                T1.SetTextColor(Hidden);
-                T1.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T2.Text = Back;
-                T2.SetTextColor(Hidden);
-                T2.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T3.Text = Back;
-                T3.SetTextColor(Hidden);
-                T3.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T4.Text = Back;
-                T4.SetTextColor(Hidden);
-                T4.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T5.Text = Back;
-                T5.SetTextColor(Hidden);
-                T5.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T6.Text = Back;
-                T6.SetTextColor(Hidden);
-                T6.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T7.Text = Back;
-                T7.SetTextColor(Hidden);
-                T7.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T8.Text = Back;
-                T8.SetTextColor(Hidden);
-                T8.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T9.Text = Back;
-                T9.SetTextColor(Hidden);
-                T9.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T10.Text = Back;
-                T10.SetTextColor(Hidden);
-                T10.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T11.Text = Back;
-                T11.SetTextColor(Hidden);
-                T11.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T12.Text = Back;
-                T12.SetTextColor(Hidden);
-                T12.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T13.Text = Back;
-                T13.SetTextColor(Hidden);
-                T13.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T14.Text = Back;
-                T14.SetTextColor(Hidden);
-                T14.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T15.Text = Back;
-                T15.SetTextColor(Hidden);
-                T15.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T16.Text = Back;
-                T16.SetTextColor(Hidden);
-                T16.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T17.Text = Back;
-                T17.SetTextColor(Hidden);
-                T17.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T18.Text = Back;
-                T18.SetTextColor(Hidden);
-                T18.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T19.Text = Back;
-                T19.SetTextColor(Hidden);
-                T19.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T20.Text = Back;
-                T20.SetTextColor(Hidden);
-                T20.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T21.Text = Back;
-                T21.SetTextColor(Hidden);
-                T21.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T22.Text = Back;
-                T22.SetTextColor(Hidden);
-                T22.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T23.Text = Back;
-                T23.SetTextColor(Hidden);
-                T23.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T24.Text = Back;
-                T24.SetTextColor(Hidden);
-                T24.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T25.Text = Back;
-                T25.SetTextColor(Hidden);
-                T25.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T26.Text = Back;
-                T26.SetTextColor(Hidden);
-                T26.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T27.Text = Back;
-                T27.SetTextColor(Hidden);
-                T27.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T28.Text = Back;
-                T28.SetTextColor(Hidden);
-                T28.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T29.Text = Back;
-                T29.SetTextColor(Hidden);
-                T29.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T30.Text = Back;
-                T30.SetTextColor(Hidden);
-                T30.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T31.Text = Back;
-                T31.SetTextColor(Hidden);
-                T31.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T32.Text = Back;
-                T32.SetTextColor(Hidden);
-                T32.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T33.Text = Back;
-                T33.SetTextColor(Hidden);
-                T33.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T34.Text = Back;
-                T34.SetTextColor(Hidden);
-                T34.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T35.Text = Back;
-                T35.SetTextColor(Hidden);
-                T35.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T36.Text = Back;
-                T36.SetTextColor(Hidden);
-                T36.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T37.Text = Back;
-                T37.SetTextColor(Hidden);
-                T37.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T38.Text = Back;
-                T38.SetTextColor(Hidden);
-                T38.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T39.Text = Back;
-                T39.SetTextColor(Hidden);
-                T39.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T40.Text = Back;
-                T40.SetTextColor(Hidden);
-                T40.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T41.Text = Back;
-                T41.SetTextColor(Hidden);
-                T41.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T42.Text = Back;
-                T42.SetTextColor(Hidden);
-                T42.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T43.Text = Back;
-                T43.SetTextColor(Hidden);
-                T43.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T44.Text = Back;
-                T44.SetTextColor(Hidden);
-                T44.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T45.Text = Back;
-                T45.SetTextColor(Hidden);
-                T45.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T46.Text = Back;
-                T46.SetTextColor(Hidden);
-                T46.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T47.Text = Back;
-                T47.SetTextColor(Hidden);
-                T47.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T48.Text = Back;
-                T48.SetTextColor(Hidden);
-                T48.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T49.Text = Back;
-                T49.SetTextColor(Hidden);
-                T49.SetBackgroundResource(Resource.Drawable.tile_hidden);
                 T50.Text = Back;
-                T50.SetTextColor(Hidden);
-                T50.SetBackgroundResource(Resource.Drawable.tile_hidden);
 
                 
                 
@@ -1771,16 +1537,12 @@ namespace MatchMatch
                         T1.Enabled = false;
                         T1B = true;
                         T1.Text = GetTile(T1V);
-                        T1.SetTextColor(Revealed);
-                        T1.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T1V);
                     }
                     else
                     {
                         T1B = false;
                         T1.Text = Back;
-                        T1.SetTextColor(Hidden);
-                        T1.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
                 //else
@@ -1809,16 +1571,12 @@ namespace MatchMatch
                         T2.Enabled = false;
                         T2B = true;
                         T2.Text = GetTile(T2V);
-                        T2.SetTextColor(Revealed);
-                        T2.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T2V);
                     }
                     else
                     {
                         T2B = false;
                         T2.Text = Back;
-                        T2.SetTextColor(Hidden);
-                        T2.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -1832,16 +1590,12 @@ namespace MatchMatch
                         T3.Enabled = false;
                         T3B = true;
                         T3.Text = GetTile(T3V);
-                        T3.SetTextColor(Revealed);
-                        T3.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T3V);
                     }
                     else
                     {
                         T3B = false;
                         T3.Text = Back;
-                        T3.SetTextColor(Hidden);
-                        T3.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -1855,16 +1609,12 @@ namespace MatchMatch
                         T4.Enabled = false;
                         T4B = true;
                         T4.Text = GetTile(T4V);
-                        T4.SetTextColor(Revealed);
-                        T4.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T4V);
                     }
                     else
                     {
                         T4B = false;
                         T4.Text = Back;
-                        T4.SetTextColor(Hidden);
-                        T4.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -1878,16 +1628,12 @@ namespace MatchMatch
                         T5.Enabled = false;
                         T5B = true;
                         T5.Text = GetTile(T5V);
-                        T5.SetTextColor(Revealed);
-                        T5.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T5V);
                     }
                     else
                     {
                         T5B = false;
                         T5.Text = Back;
-                        T5.SetTextColor(Hidden);
-                        T5.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -1901,16 +1647,12 @@ namespace MatchMatch
                         T6.Enabled = false;
                         T6B = true;
                         T6.Text = GetTile(T6V);
-                        T6.SetTextColor(Revealed);
-                        T6.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T6V);
                     }
                     else
                     {
                         T6B = false;
                         T6.Text = Back;
-                        T6.SetTextColor(Hidden);
-                        T6.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -1924,16 +1666,12 @@ namespace MatchMatch
                         T7.Enabled = false;
                         T7B = true;
                         T7.Text = GetTile(T7V);
-                        T7.SetTextColor(Revealed);
-                        T7.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T7V);
                     }
                     else
                     {
                         T7B = false;
                         T7.Text = Back;
-                        T7.SetTextColor(Hidden);
-                        T7.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -1947,16 +1685,12 @@ namespace MatchMatch
                         T8.Enabled = false;
                         T8B = true;
                         T8.Text = GetTile(T8V);
-                        T8.SetTextColor(Revealed);
-                        T8.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T8V);
                     }
                     else
                     {
                         T8B = false;
                         T8.Text = Back;
-                        T8.SetTextColor(Hidden);
-                        T8.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -1970,16 +1704,12 @@ namespace MatchMatch
                         T9.Enabled = false;
                         T9B = true;
                         T9.Text = GetTile(T9V);
-                        T9.SetTextColor(Revealed);
-                        T9.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T9V);
                     }
                     else
                     {
                         T9B = false;
                         T9.Text = Back;
-                        T9.SetTextColor(Hidden);
-                        T9.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -1993,16 +1723,12 @@ namespace MatchMatch
                         T10.Enabled = false;
                         T10B = true;
                         T10.Text = GetTile(T10V);
-                        T10.SetTextColor(Revealed);
-                        T10.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T10V);
                     }
                     else
                     {
                         T10B = false;
                         T10.Text = Back;
-                        T10.SetTextColor(Hidden);
-                        T10.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2016,16 +1742,12 @@ namespace MatchMatch
                         T11.Enabled = false;
                         T11B = true;
                         T11.Text = GetTile(T11V);
-                        T11.SetTextColor(Revealed);
-                        T11.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T11V);
                     }
                     else
                     {
                         T11B = false;
                         T11.Text = Back;
-                        T11.SetTextColor(Hidden);
-                        T11.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2039,16 +1761,12 @@ namespace MatchMatch
                         T12.Enabled = false;
                         T12B = true;
                         T12.Text = GetTile(T12V);
-                        T12.SetTextColor(Revealed);
-                        T12.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T12V);
                     }
                     else
                     {
                         T12B = false;
                         T12.Text = Back;
-                        T12.SetTextColor(Hidden);
-                        T12.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2062,16 +1780,12 @@ namespace MatchMatch
                         T13.Enabled = false;
                         T13B = true;
                         T13.Text = GetTile(T13V);
-                        T13.SetTextColor(Revealed);
-                        T13.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T13V);
                     }
                     else
                     {
                         T13B = false;
                         T13.Text = Back;
-                        T13.SetTextColor(Hidden);
-                        T13.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2085,16 +1799,12 @@ namespace MatchMatch
                         T14.Enabled = false;
                         T14B = true;
                         T14.Text = GetTile(T14V);
-                        T14.SetTextColor(Revealed);
-                        T14.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T14V);
                     }
                     else
                     {
                         T14B = false;
                         T14.Text = Back;
-                        T14.SetTextColor(Hidden);
-                        T14.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2108,16 +1818,12 @@ namespace MatchMatch
                         T15.Enabled = false;
                         T15B = true;
                         T15.Text = GetTile(T15V);
-                        T15.SetTextColor(Revealed);
-                        T15.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T15V);
                     }
                     else
                     {
                         T15B = false;
                         T15.Text = Back;
-                        T15.SetTextColor(Hidden);
-                        T15.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2131,16 +1837,12 @@ namespace MatchMatch
                         T16.Enabled = false;
                         T16B = true;
                         T16.Text = GetTile(T16V);
-                        T16.SetTextColor(Revealed);
-                        T16.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T16V);
                     }
                     else
                     {
                         T16B = false;
                         T16.Text = Back;
-                        T16.SetTextColor(Hidden);
-                        T16.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2154,16 +1856,12 @@ namespace MatchMatch
                         T17.Enabled = false;
                         T17B = true;
                         T17.Text = GetTile(T17V);
-                        T17.SetTextColor(Revealed);
-                        T17.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T17V);
                     }
                     else
                     {
                         T17B = false;
                         T17.Text = Back;
-                        T17.SetTextColor(Hidden);
-                        T17.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2177,16 +1875,12 @@ namespace MatchMatch
                         T18.Enabled = false;
                         T18B = true;
                         T18.Text = GetTile(T18V);
-                        T18.SetTextColor(Revealed);
-                        T18.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T18V);
                     }
                     else
                     {
                         T18B = false;
                         T18.Text = Back;
-                        T18.SetTextColor(Hidden);
-                        T18.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2200,16 +1894,12 @@ namespace MatchMatch
                         T19.Enabled = false;
                         T19B = true;
                         T19.Text = GetTile(T19V);
-                        T19.SetTextColor(Revealed);
-                        T19.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T19V);
                     }
                     else
                     {
                         T19B = false;
                         T19.Text = Back;
-                        T19.SetTextColor(Hidden);
-                        T19.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2223,16 +1913,12 @@ namespace MatchMatch
                         T20.Enabled = false;
                         T20B = true;
                         T20.Text = GetTile(T20V);
-                        T20.SetTextColor(Revealed);
-                        T20.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T20V);
                     }
                     else
                     {
                         T20B = false;
                         T20.Text = Back;
-                        T20.SetTextColor(Hidden);
-                        T20.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2246,16 +1932,12 @@ namespace MatchMatch
                         T21.Enabled = false;
                         T21B = true;
                         T21.Text = GetTile(T21V);
-                        T21.SetTextColor(Revealed);
-                        T21.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T21V);
                     }
                     else
                     {
                         T21B = false;
                         T21.Text = Back;
-                        T21.SetTextColor(Hidden);
-                        T21.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2269,16 +1951,12 @@ namespace MatchMatch
                         T22.Enabled = false;
                         T22B = true;
                         T22.Text = GetTile(T22V);
-                        T22.SetTextColor(Revealed);
-                        T22.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T22V);
                     }
                     else
                     {
                         T22B = false;
                         T22.Text = Back;
-                        T22.SetTextColor(Hidden);
-                        T22.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2292,16 +1970,12 @@ namespace MatchMatch
                         T23.Enabled = false;
                         T23B = true;
                         T23.Text = GetTile(T23V);
-                        T23.SetTextColor(Revealed);
-                        T23.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T23V);
                     }
                     else
                     {
                         T23B = false;
                         T23.Text = Back;
-                        T23.SetTextColor(Hidden);
-                        T23.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2315,16 +1989,12 @@ namespace MatchMatch
                         T24.Enabled = false;
                         T24B = true;
                         T24.Text = GetTile(T24V);
-                        T24.SetTextColor(Revealed);
-                        T24.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T24V);
                     }
                     else
                     {
                         T24B = false;
                         T24.Text = Back;
-                        T24.SetTextColor(Hidden);
-                        T24.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2338,16 +2008,12 @@ namespace MatchMatch
                         T25.Enabled = false;
                         T25B = true;
                         T25.Text = GetTile(T25V);
-                        T25.SetTextColor(Revealed);
-                        T25.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T25V);
                     }
                     else
                     {
                         T25B = false;
                         T25.Text = Back;
-                        T25.SetTextColor(Hidden);
-                        T25.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2361,16 +2027,12 @@ namespace MatchMatch
                         T26.Enabled = false;
                         T26B = true;
                         T26.Text = GetTile(T26V);
-                        T26.SetTextColor(Revealed);
-                        T26.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T26V);
                     }
                     else
                     {
                         T26B = false;
                         T26.Text = Back;
-                        T26.SetTextColor(Hidden);
-                        T26.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2384,16 +2046,12 @@ namespace MatchMatch
                         T27.Enabled = false;
                         T27B = true;
                         T27.Text = GetTile(T27V);
-                        T27.SetTextColor(Revealed);
-                        T27.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T27V);
                     }
                     else
                     {
                         T27B = false;
                         T27.Text = Back;
-                        T27.SetTextColor(Hidden);
-                        T27.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2407,16 +2065,12 @@ namespace MatchMatch
                         T28.Enabled = false;
                         T28B = true;
                         T28.Text = GetTile(T28V);
-                        T28.SetTextColor(Revealed);
-                        T28.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T28V);
                     }
                     else
                     {
                         T28B = false;
                         T28.Text = Back;
-                        T28.SetTextColor(Hidden);
-                        T28.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2430,16 +2084,12 @@ namespace MatchMatch
                         T29.Enabled = false;
                         T29B = true;
                         T29.Text = GetTile(T29V);
-                        T29.SetTextColor(Revealed);
-                        T29.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T29V);
                     }
                     else
                     {
                         T29B = false;
                         T29.Text = Back;
-                        T29.SetTextColor(Hidden);
-                        T29.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2453,16 +2103,12 @@ namespace MatchMatch
                         T30.Enabled = false;
                         T30B = true;
                         T30.Text = GetTile(T30V);
-                        T30.SetTextColor(Revealed);
-                        T30.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T30V);
                     }
                     else
                     {
                         T30B = false;
                         T30.Text = Back;
-                        T30.SetTextColor(Hidden);
-                        T30.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2476,16 +2122,12 @@ namespace MatchMatch
                         T31.Enabled = false;
                         T31B = true;
                         T31.Text = GetTile(T31V);
-                        T31.SetTextColor(Revealed);
-                        T31.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T31V);
                     }
                     else
                     {
                         T31B = false;
                         T31.Text = Back;
-                        T31.SetTextColor(Hidden);
-                        T31.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2499,16 +2141,12 @@ namespace MatchMatch
                         T32.Enabled = false;
                         T32B = true;
                         T32.Text = GetTile(T32V);
-                        T32.SetTextColor(Revealed);
-                        T32.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T32V);
                     }
                     else
                     {
                         T32B = false;
                         T32.Text = Back;
-                        T32.SetTextColor(Hidden);
-                        T32.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2522,16 +2160,12 @@ namespace MatchMatch
                         T33.Enabled = false;
                         T33B = true;
                         T33.Text = GetTile(T33V);
-                        T33.SetTextColor(Revealed);
-                        T33.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T33V);
                     }
                     else
                     {
                         T33B = false;
                         T33.Text = Back;
-                        T33.SetTextColor(Hidden);
-                        T33.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2545,16 +2179,12 @@ namespace MatchMatch
                         T34.Enabled = false;
                         T34B = true;
                         T34.Text = GetTile(T34V);
-                        T34.SetTextColor(Revealed);
-                        T34.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T34V);
                     }
                     else
                     {
                         T34B = false;
                         T34.Text = Back;
-                        T34.SetTextColor(Hidden);
-                        T34.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2568,16 +2198,12 @@ namespace MatchMatch
                         T35.Enabled = false;
                         T35B = true;
                         T35.Text = GetTile(T35V);
-                        T35.SetTextColor(Revealed);
-                        T35.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T35V);
                     }
                     else
                     {
                         T35B = false;
                         T35.Text = Back;
-                        T35.SetTextColor(Hidden);
-                        T35.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2591,16 +2217,12 @@ namespace MatchMatch
                         T36.Enabled = false;
                         T36B = true;
                         T36.Text = GetTile(T36V);
-                        T36.SetTextColor(Revealed);
-                        T36.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T36V);
                     }
                     else
                     {
                         T36B = false;
                         T36.Text = Back;
-                        T36.SetTextColor(Hidden);
-                        T36.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2614,16 +2236,12 @@ namespace MatchMatch
                         T37.Enabled = false;
                         T37B = true;
                         T37.Text = GetTile(T37V);
-                        T37.SetTextColor(Revealed);
-                        T37.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T37V);
                     }
                     else
                     {
                         T37B = false;
                         T37.Text = Back;
-                        T37.SetTextColor(Hidden);
-                        T37.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2637,16 +2255,12 @@ namespace MatchMatch
                         T38.Enabled = false;
                         T38B = true;
                         T38.Text = GetTile(T38V);
-                        T38.SetTextColor(Revealed);
-                        T38.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T38V);
                     }
                     else
                     {
                         T38B = false;
                         T38.Text = Back;
-                        T38.SetTextColor(Hidden);
-                        T38.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2660,16 +2274,12 @@ namespace MatchMatch
                         T39.Enabled = false;
                         T39B = true;
                         T39.Text = GetTile(T39V);
-                        T39.SetTextColor(Revealed);
-                        T39.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T39V);
                     }
                     else
                     {
                         T39B = false;
                         T39.Text = Back;
-                        T39.SetTextColor(Hidden);
-                        T39.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2683,16 +2293,12 @@ namespace MatchMatch
                         T40.Enabled = false;
                         T40B = true;
                         T40.Text = GetTile(T40V);
-                        T40.SetTextColor(Revealed);
-                        T40.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T40V);
                     }
                     else
                     {
                         T40B = false;
                         T40.Text = Back;
-                        T40.SetTextColor(Hidden);
-                        T40.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2706,16 +2312,12 @@ namespace MatchMatch
                         T41.Enabled = false;
                         T41B = true;
                         T41.Text = GetTile(T41V);
-                        T41.SetTextColor(Revealed);
-                        T41.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T41V);
                     }
                     else
                     {
                         T41B = false;
                         T41.Text = Back;
-                        T41.SetTextColor(Hidden);
-                        T41.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2729,16 +2331,12 @@ namespace MatchMatch
                         T42.Enabled = false;
                         T42B = true;
                         T42.Text = GetTile(T42V);
-                        T42.SetTextColor(Revealed);
-                        T42.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T42V);
                     }
                     else
                     {
                         T42B = false;
                         T42.Text = Back;
-                        T42.SetTextColor(Hidden);
-                        T42.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2752,16 +2350,12 @@ namespace MatchMatch
                         T43.Enabled = false;
                         T43B = true;
                         T43.Text = GetTile(T43V);
-                        T43.SetTextColor(Revealed);
-                        T43.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T43V);
                     }
                     else
                     {
                         T43B = false;
                         T43.Text = Back;
-                        T43.SetTextColor(Hidden);
-                        T43.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2775,16 +2369,12 @@ namespace MatchMatch
                         T44.Enabled = false;
                         T44B = true;
                         T44.Text = GetTile(T44V);
-                        T44.SetTextColor(Revealed);
-                        T44.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T44V);
                     }
                     else
                     {
                         T44B = false;
                         T44.Text = Back;
-                        T44.SetTextColor(Hidden);
-                        T44.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2798,16 +2388,12 @@ namespace MatchMatch
                         T45.Enabled = false;
                         T45B = true;
                         T45.Text = GetTile(T45V);
-                        T45.SetTextColor(Revealed);
-                        T45.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T45V);
                     }
                     else
                     {
                         T45B = false;
                         T45.Text = Back;
-                        T45.SetTextColor(Hidden);
-                        T45.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2821,16 +2407,12 @@ namespace MatchMatch
                         T46.Enabled = false;
                         T46B = true;
                         T46.Text = GetTile(T46V);
-                        T46.SetTextColor(Revealed);
-                        T46.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T46V);
                     }
                     else
                     {
                         T46B = false;
                         T46.Text = Back;
-                        T46.SetTextColor(Hidden);
-                        T46.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2844,16 +2426,12 @@ namespace MatchMatch
                         T47.Enabled = false;
                         T47B = true;
                         T47.Text = GetTile(T47V);
-                        T47.SetTextColor(Revealed);
-                        T47.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T47V);
                     }
                     else
                     {
                         T47B = false;
                         T47.Text = Back;
-                        T47.SetTextColor(Hidden);
-                        T47.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2867,16 +2445,12 @@ namespace MatchMatch
                         T48.Enabled = false;
                         T48B = true;
                         T48.Text = GetTile(T48V);
-                        T48.SetTextColor(Revealed);
-                        T48.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T48V);
                     }
                     else
                     {
                         T48B = false;
                         T48.Text = Back;
-                        T48.SetTextColor(Hidden);
-                        T48.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2890,16 +2464,12 @@ namespace MatchMatch
                         T49.Enabled = false;
                         T49B = true;
                         T49.Text = GetTile(T49V);
-                        T49.SetTextColor(Revealed);
-                        T49.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T49V);
                     }
                     else
                     {
                         T49B = false;
                         T49.Text = Back;
-                        T49.SetTextColor(Hidden);
-                        T49.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
@@ -2913,16 +2483,12 @@ namespace MatchMatch
                         T50.Enabled = false;
                         T50B = true;
                         T50.Text = GetTile(T50V);
-                        T50.SetTextColor(Revealed);
-                        T50.SetBackgroundResource(Resource.Drawable.tile_revealed);
                         Active.Add(T50V);
                     }
                     else
                     {
                         T50B = false;
                         T50.Text = Back;
-                        T50.SetTextColor(Hidden);
-                        T50.SetBackgroundResource(Resource.Drawable.tile_hidden);
                     }
                 }
             };
