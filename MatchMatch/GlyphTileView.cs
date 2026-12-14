@@ -29,7 +29,7 @@ namespace MatchMatch
             {
                 paint.Color = new Color(CurrentTextColor);
                 paint.AntiAlias = true;
-                paint.TextAlign = Paint.Align.Left;
+                paint.TextAlign = Android.Graphics.Paint.Align.Left;
                 paint.TextSize = 100f;
                 paint.GetTextBounds(glyph, 0, glyph.Length, bounds);
                 if (bounds.Width() <= 0 || bounds.Height() <= 0)
