@@ -359,7 +359,8 @@ namespace MatchMatch
                     board.RemoveAllViews();
                     for (int row = 0; row < rows; row++)
                     {
-                        var line = new LinearLayout(this) { Orientation = Android.Widget.Orientation.Horizontal, Gravity = GravityFlags.Center };
+                        var line = new LinearLayout(this) { Orientation = Android.Widget.Orientation.Horizontal };
+                        line.SetGravity(GravityFlags.Center);
                         board.AddView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent));
                         for (int col = 0; col < nextColumns; col++)
                             line.AddView(tiles[row * nextColumns + col], new LinearLayout.LayoutParams(cellWidth, cellHeight));
