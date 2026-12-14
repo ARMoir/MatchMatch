@@ -11,7 +11,7 @@ namespace MatchMatch
 {
 
 
-    [Activity(Label = "MatchMatch", MainLauncher = true, Exported = true, Icon = "@mipmap/matchmatch_launcher", ConfigurationChanges = Android.Content.PM.ConfigChanges.Orientation | Android.Content.PM.ConfigChanges.ScreenSize)]
+    [Activity(Label = "MatchMatch", MainLauncher = true, Exported = true, Icon = "@mipmap/ic_launcher", ConfigurationChanges = Android.Content.PM.ConfigChanges.Orientation | Android.Content.PM.ConfigChanges.ScreenSize)]
     public class MainActivity : Activity
     {
         public static List<string> Used = new List<string>();
