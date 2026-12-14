@@ -25,6 +25,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Verify original tile glyph coverage
+        run: |
+          python3 -m venv "$RUNNER_TEMP/fontcheck"
+          "$RUNNER_TEMP/fontcheck/bin/pip" install fonttools==4.60.1
+          "$RUNNER_TEMP/fontcheck/bin/python" tests/check_font_coverage.py
       - name: Install Android workload
         run: dotnet workload install android
       - name: Install Android dependencies
@@ -66,6 +71,7 @@ jobs:
           cp "${apks[0]}" dist/MatchMatch.apk
           apksigner="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
           "$apksigner" verify --verbose --print-certs dist/MatchMatch.apk
+          python3 -c 'import zipfile; z=zipfile.ZipFile("dist/MatchMatch.apk"); names=set(z.namelist()); expected={"assets/NotoSansSymbols2-Regular.ttf","assets/NotoEmoji.ttf","assets/NotoSansSymbols2-OFL.txt","assets/NotoEmoji-OFL.txt"}; assert expected <= names, expected-names; assert not any(n.lower().endswith(("seguisym.ttf","opensansemoji.ttf")) for n in names)'
           (cd dist && sha256sum MatchMatch.apk > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
@@ -93,3 +99,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/publish-android-release.sh
+  purge-legacy-history:
+    name: One-time legacy font and APK history cleanup
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[purge legacy assets]') && github.ref == 'refs/heads/master'
+    needs: rolling-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install history cleanup utility
+        run: pipx install git-filter-repo==2.47.0
+      - name: Rewrite authorized branches and automated release tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/purge-legacy-assets.sh

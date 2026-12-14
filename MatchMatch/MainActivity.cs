@@ -1377,13 +1377,13 @@ namespace MatchMatch
                 Clean();
 
 
-            if (FontName == "seguisym")
+            if (FontName == "symbols")
             {
-                Font = Android.Graphics.Typeface.Default;
+                Font = Android.Graphics.Typeface.CreateFromAsset(Assets, "NotoSansSymbols2-Regular.ttf");
             }
             if (FontName == "emoji")
             {
-                Font = Android.Graphics.Typeface.Default;
+                Font = Android.Graphics.Typeface.CreateFromAsset(Assets, "NotoEmoji.ttf");
             }
 
             T1.LayoutParameters.Width = width;
@@ -2703,7 +2703,7 @@ namespace MatchMatch
         {
             if (Theme == "Cards")
             {
-                FontName = "seguisym";
+                FontName = "symbols";
                 TXTsize = 27;
                 Back = "\U0001F0A0";
                 I1 = "\U0001F0A1";
@@ -2735,7 +2735,7 @@ namespace MatchMatch
 
             if (Theme == "Mahjong")
             {
-                FontName = "seguisym";
+                FontName = "symbols";
                 TXTsize = 28;
                 Back = "\U0001F02B";
                 I1 = "\U0001F022";

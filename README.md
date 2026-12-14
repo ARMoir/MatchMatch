@@ -32,7 +32,7 @@ These are the original screenshots, not a modern recreation. The pixels have age
 
 ## The archaeology
 
-The last original commit was **1.9.7.17 Release to Play**. The untouched pre-AI source and original APK live on the [archive/pre-ai branch](https://github.com/ARMoir/MatchMatch/tree/archive/pre-ai).
+The last original commit was **1.9.7.17 Release to Play**. The original pre-AI C# source and layouts (with unverified font files and the old APK removed) live on the [archive/pre-ai branch](https://github.com/ARMoir/MatchMatch/tree/archive/pre-ai).
 
 The original `MainActivity.cs` is nearly 3,000 lines long. There are fifty tiles, fifty sets of state variables, and enough individually named controls to make a modern software architect reach for a diagram.
 
@@ -54,9 +54,9 @@ The original procedural game logic remains largely intact. Modernization is a re
 | Third-party NuGet dependencies | Zero |
 | Ads | Gone. You're welcome. |
 
-The old Xamarin.Forms, Essentials and AdMob dependencies have been removed or replaced with native Android APIs. The original layouts, themes, matching rules, scoring and timer are retained. The original font files are excluded from modern builds because redistribution rights are unverified; system fonts and fallback glyphs may render some symbols differently.
+The old Xamarin.Forms, Essentials and AdMob dependencies have been removed or replaced with native Android APIs. The original layouts, themes, matching rules, scoring and timer are retained. The original fonts have been replaced by bundled, unmodified Noto Sans Symbols 2 and monochrome Noto Emoji, both SIL Open Font License 1.1. Their upstream license files are included in the APK. The original Unicode tile values are unchanged; glyph shapes and sizes can differ.
 
-The historical APK and fonts remain in the private archive/history. Review their redistribution rights before making the repository or historical binaries public.
+The old fonts and APK have been removed from both branch tips. A targeted history cleanup is configured to remove these files from reachable branches and tags; verify its completion before public distribution. Old commit hashes, caches or external clones may still retain copies, so the repository remains private pending verification.
 
 ## Install
 
@@ -84,7 +84,7 @@ One current release. No museum of abandoned APKs in the Releases tab. That is wh
 
 ## Known limitations
 
-The first .NET 10 CI build and APK signature check passed. Device gameplay validation is still outstanding: test all three themes, glyph rendering, all 25 pairs, mismatch delay, New Game, timer, best score, About and Exit, portrait/landscape, and system-bar insets on supported Android versions.
+The first .NET 10 CI build and APK signature check passed before the new fonts were introduced. CI now checks coverage of every original tile code point. Device gameplay validation is still outstanding: test all three themes, glyph rendering, all 25 pairs, mismatch delay, New Game, timer, best score, About and Exit, portrait/landscape, and system-bar insets on supported Android versions.
 
 The modern build is ad-free and uses CI test signing unless a persistent key is configured. The app is restored, but no claims of perfect compatibility are made.
 

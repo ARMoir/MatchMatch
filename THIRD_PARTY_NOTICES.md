@@ -1,8 +1,20 @@
 # License scope and third-party notices
 
-The root [MIT License](LICENSE) applies to Alex Moir's original code and other material he has the right to license. It does not relicense third-party code, fonts, assets, dependencies, trademarks, or material in bundled or historical binaries. Those remain subject to their respective terms. This is an initial provenance review, not a complete redistribution audit.
+The root [MIT License](LICENSE) applies to Alex Moir's original code and other material he has the right to license. Third-party fonts are not relicensed under MIT.
 
-- `MatchMatch/Assets/seguisym.ttf` (Segoe UI Symbol, Microsoft): excluded from MIT; redistribution permission has not been established. Remove or replace it, including historical APKs and history, before public release unless separately authorized. See https://learn.microsoft.com/en-us/typography/font-list/segoe-ui-symbol.
-- `MatchMatch/Assets/OpenSansEmoji.ttf`: upstream origin/version and accompanying license need verification before redistribution; not covered by MIT.
+## Bundled fonts
 
-Review dependencies, historical releases, source history, and all bundled assets before public distribution. Preserve upstream copyright and license notices.
+| File | Upstream | License |
+| --- | --- | --- |
+| `MatchMatch/Assets/NotoSansSymbols2-Regular.ttf` | [Google Fonts / Noto Sans Symbols 2](https://github.com/google/fonts/tree/main/ofl/notosanssymbols2) | SIL OFL 1.1; [full notice](MatchMatch/Assets/NotoSansSymbols2-OFL.txt) |
+| `MatchMatch/Assets/NotoEmoji.ttf` | [Google Fonts / Noto Emoji](https://github.com/google/fonts/tree/main/ofl/notoemoji) | SIL OFL 1.1; [full notice](MatchMatch/Assets/NotoEmoji-OFL.txt) |
+
+Exact unmodified upstream Git blob IDs: Noto Sans Symbols 2 `caf89dd0e60e23ac39ce18da823095959d409437`; Noto Emoji `c2c26ab612a88a8610ff9cfbb89299bf2aea6c7a` (upstream filename NotoEmoji[wght].ttf). The filename alone was simplified for Android. Both fonts and original copyright/license texts are bundled as Android assets.
+
+## Removed historical material
+
+- Microsoft Segoe UI Symbol (`seguisym.ttf`): proprietary; no redistribution permission established. [Microsoft font licensing FAQ](https://learn.microsoft.com/en-us/typography/fonts/font-faq).
+- OpenSansEmoji (`OpenSansEmoji.ttf`): exact match to [MorbZ/OpenSansEmoji](https://github.com/MorbZ/OpenSansEmoji) Git blob `57d86a62bbc96352c570c8e8769b50e557d17263`; upstream Apache 2.0 claim, but underlying Symbola version and notices not independently established. Removed rather than rely on incomplete provenance.
+- Historical APKs containing these assets: removed from branch tips and targeted by history cleanup. Original source and layouts preserved.
+
+Do not treat removing files from a branch tip as purging history. Check the cleanup run and remaining refs; GitHub may retain old unreachable objects or cached views. This is a targeted font review, not a complete redistribution audit of all artwork, screenshots or third-party material.
