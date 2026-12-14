@@ -6,15 +6,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: matchmatch-rolling
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -65,25 +66,30 @@ jobs:
           cp "${apks[0]}" dist/MatchMatch.apk
           apksigner="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
           "$apksigner" verify --verbose --print-certs dist/MatchMatch.apk
-          (cd dist && sha256sum MatchMatch.apk > MatchMatch.apk.sha256)
+          (cd dist && sha256sum MatchMatch.apk > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: MatchMatch-Android
           path: dist/
           if-no-files-found: error
-      - name: Publish rolling preview
-        if: github.ref == 'refs/heads/master'
+  rolling-release:
+    name: Publish GitHub Release (latest)
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: MatchMatch-Android
+          path: publish
+      - name: Verify and publish replacement release
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          printf 'MatchMatch .NET 10 Android preview\n\nCommit: %s\nBuild: %s\nSigning: %s\n\nBuild and APK signature verified; device gameplay not yet verified.\n' "$GITHUB_SHA" "$GITHUB_RUN_NUMBER" "$SIGNING_MODE" > release-notes.md
-          if gh release view rolling >/dev/null 2>&1; then
-            git tag -f rolling "$GITHUB_SHA"
-            git push origin refs/tags/rolling --force
-            gh release upload rolling dist/MatchMatch.apk dist/MatchMatch.apk.sha256 --clobber
-            gh release edit rolling --title "MatchMatch rolling Android preview" --notes-file release-notes.md --prerelease
-          else
-            gh release create rolling dist/MatchMatch.apk dist/MatchMatch.apk.sha256 --target "$GITHUB_SHA" --title "MatchMatch rolling Android preview" --notes-file release-notes.md --prerelease
-          fi
+        run: bash .github/scripts/publish-android-release.sh

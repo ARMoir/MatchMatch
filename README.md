@@ -3,7 +3,7 @@
 A simple memory game with multiple themes, originally released to Google Play on July 17, 2019 (version 1.9.7.17).
 
 - [Original 2019 source and APK (archive/pre-ai)](https://github.com/ARMoir/MatchMatch/tree/archive/pre-ai)
-- [Rolling Android preview](https://github.com/ARMoir/MatchMatch/releases/tag/rolling)
+- [Latest Android release](https://github.com/ARMoir/MatchMatch/releases/latest)
 - [Build history](https://github.com/ARMoir/MatchMatch/actions)
 
 ## Modern edition
@@ -22,7 +22,11 @@ dotnet build MatchMatch/MatchMatch.csproj -t:InstallAndroidDependencies -p:Accep
 dotnet publish MatchMatch/MatchMatch.csproj -c Release -f net10.0-android
 ```
 
-Install the signed APK from the output with `adb install -r path/to/signed.apk`. Without the original Google Play signing key, Android will not accept an update over the 2019 installation; back up any data before uninstalling. Rolling CI previews use a build-specific debug key unless a persistent signing key is configured; upgrades across previews may require uninstalling.
+Install the signed APK from the output with `adb install -r path/to/signed.apk`. Without the original Google Play signing key, Android will not accept an update over the 2019 installation; back up any data before uninstalling. Rolling CI releases use a build-specific debug key unless a persistent signing key is configured; upgrades across releases may require uninstalling.
+
+## Rolling GitHub releases
+
+Like ASCIIPoker, each successful master build stages a new versioned draft, uploads the APK and SHA256SUMS, verifies downloaded assets byte-for-byte, promotes the draft to a full latest release, verifies normal release downloads, then removes only previous automated releases and their tags. The initial `rolling` prerelease is removed only after its verified replacement is published. Manual releases and the original archive branch remain untouched. The latest release URL stays constant.
 
 ## Verification checklist
 
