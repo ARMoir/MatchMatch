@@ -14,203 +14,211 @@ namespace MatchMatch
     [Activity(Label = "MatchMatch", MainLauncher = true, Exported = true, Icon = "@mipmap/ic_launcher", ConfigurationChanges = Android.Content.PM.ConfigChanges.Orientation | Android.Content.PM.ConfigChanges.ScreenSize)]
     public class MainActivity : Activity
     {
-        public static List<string> Used = new List<string>();
-        public static List<int> list = new List<int>();
-        public static List<int> Tiles = new List<int>();
-        public static List<int> Active = new List<int>();
+        public List<string> Used = new List<string>();
+        public List<int> list = new List<int>();
+        public List<int> Tiles = new List<int>();
+        public List<int> Active = new List<int>();
 
-        public static bool T1B = false;
-        public static bool T2B = false;
-        public static bool T3B = false;
-        public static bool T4B = false;
-        public static bool T5B = false;
-        public static bool T6B = false;
-        public static bool T7B = false;
-        public static bool T8B = false;
-        public static bool T9B = false;
-        public static bool T10B = false;
-        public static bool T11B = false;
-        public static bool T12B = false;
-        public static bool T13B = false;
-        public static bool T14B = false;
-        public static bool T15B = false;
-        public static bool T16B = false;
-        public static bool T17B = false;
-        public static bool T18B = false;
-        public static bool T19B = false;
-        public static bool T20B = false;
-        public static bool T21B = false;
-        public static bool T22B = false;
-        public static bool T23B = false;
-        public static bool T24B = false;
-        public static bool T25B = false;
-        public static bool T26B = false;
-        public static bool T27B = false;
-        public static bool T28B = false;
-        public static bool T29B = false;
-        public static bool T30B = false;
-        public static bool T31B = false;
-        public static bool T32B = false;
-        public static bool T33B = false;
-        public static bool T34B = false;
-        public static bool T35B = false;
-        public static bool T36B = false;
-        public static bool T37B = false;
-        public static bool T38B = false;
-        public static bool T39B = false;
-        public static bool T40B = false;
-        public static bool T41B = false;
-        public static bool T42B = false;
-        public static bool T43B = false;
-        public static bool T44B = false;
-        public static bool T45B = false;
-        public static bool T46B = false;
-        public static bool T47B = false;
-        public static bool T48B = false;
-        public static bool T49B = false;
-        public static bool T50B = false;
+        public bool T1B = false;
+        public bool T2B = false;
+        public bool T3B = false;
+        public bool T4B = false;
+        public bool T5B = false;
+        public bool T6B = false;
+        public bool T7B = false;
+        public bool T8B = false;
+        public bool T9B = false;
+        public bool T10B = false;
+        public bool T11B = false;
+        public bool T12B = false;
+        public bool T13B = false;
+        public bool T14B = false;
+        public bool T15B = false;
+        public bool T16B = false;
+        public bool T17B = false;
+        public bool T18B = false;
+        public bool T19B = false;
+        public bool T20B = false;
+        public bool T21B = false;
+        public bool T22B = false;
+        public bool T23B = false;
+        public bool T24B = false;
+        public bool T25B = false;
+        public bool T26B = false;
+        public bool T27B = false;
+        public bool T28B = false;
+        public bool T29B = false;
+        public bool T30B = false;
+        public bool T31B = false;
+        public bool T32B = false;
+        public bool T33B = false;
+        public bool T34B = false;
+        public bool T35B = false;
+        public bool T36B = false;
+        public bool T37B = false;
+        public bool T38B = false;
+        public bool T39B = false;
+        public bool T40B = false;
+        public bool T41B = false;
+        public bool T42B = false;
+        public bool T43B = false;
+        public bool T44B = false;
+        public bool T45B = false;
+        public bool T46B = false;
+        public bool T47B = false;
+        public bool T48B = false;
+        public bool T49B = false;
+        public bool T50B = false;
 
-        public static bool T1M = false;
-        public static bool T2M = false;
-        public static bool T3M = false;
-        public static bool T4M = false;
-        public static bool T5M = false;
-        public static bool T6M = false;
-        public static bool T7M = false;
-        public static bool T8M = false;
-        public static bool T9M = false;
-        public static bool T10M = false;
-        public static bool T11M = false;
-        public static bool T12M = false;
-        public static bool T13M = false;
-        public static bool T14M = false;
-        public static bool T15M = false;
-        public static bool T16M = false;
-        public static bool T17M = false;
-        public static bool T18M = false;
-        public static bool T19M = false;
-        public static bool T20M = false;
-        public static bool T21M = false;
-        public static bool T22M = false;
-        public static bool T23M = false;
-        public static bool T24M = false;
-        public static bool T25M = false;
-        public static bool T26M = false;
-        public static bool T27M = false;
-        public static bool T28M = false;
-        public static bool T29M = false;
-        public static bool T30M = false;
-        public static bool T31M = false;
-        public static bool T32M = false;
-        public static bool T33M = false;
-        public static bool T34M = false;
-        public static bool T35M = false;
-        public static bool T36M = false;
-        public static bool T37M = false;
-        public static bool T38M = false;
-        public static bool T39M = false;
-        public static bool T40M = false;
-        public static bool T41M = false;
-        public static bool T42M = false;
-        public static bool T43M = false;
-        public static bool T44M = false;
-        public static bool T45M = false;
-        public static bool T46M = false;
-        public static bool T47M = false;
-        public static bool T48M = false;
-        public static bool T49M = false;
-        public static bool T50M = false;
-        public static bool TimeB = false;
+        public bool T1M = false;
+        public bool T2M = false;
+        public bool T3M = false;
+        public bool T4M = false;
+        public bool T5M = false;
+        public bool T6M = false;
+        public bool T7M = false;
+        public bool T8M = false;
+        public bool T9M = false;
+        public bool T10M = false;
+        public bool T11M = false;
+        public bool T12M = false;
+        public bool T13M = false;
+        public bool T14M = false;
+        public bool T15M = false;
+        public bool T16M = false;
+        public bool T17M = false;
+        public bool T18M = false;
+        public bool T19M = false;
+        public bool T20M = false;
+        public bool T21M = false;
+        public bool T22M = false;
+        public bool T23M = false;
+        public bool T24M = false;
+        public bool T25M = false;
+        public bool T26M = false;
+        public bool T27M = false;
+        public bool T28M = false;
+        public bool T29M = false;
+        public bool T30M = false;
+        public bool T31M = false;
+        public bool T32M = false;
+        public bool T33M = false;
+        public bool T34M = false;
+        public bool T35M = false;
+        public bool T36M = false;
+        public bool T37M = false;
+        public bool T38M = false;
+        public bool T39M = false;
+        public bool T40M = false;
+        public bool T41M = false;
+        public bool T42M = false;
+        public bool T43M = false;
+        public bool T44M = false;
+        public bool T45M = false;
+        public bool T46M = false;
+        public bool T47M = false;
+        public bool T48M = false;
+        public bool T49M = false;
+        public bool T50M = false;
+        public bool TimeB = false;
 
-        public static int T1V = 0;
-        public static int T2V = 0;
-        public static int T3V = 0;
-        public static int T4V = 0;
-        public static int T5V = 0;
-        public static int T6V = 0;
-        public static int T7V = 0;
-        public static int T8V = 0;
-        public static int T9V = 0;
-        public static int T10V = 0;
-        public static int T11V = 0;
-        public static int T12V = 0;
-        public static int T13V = 0;
-        public static int T14V = 0;
-        public static int T15V = 0;
-        public static int T16V = 0;
-        public static int T17V = 0;
-        public static int T18V = 0;
-        public static int T19V = 0;
-        public static int T20V = 0;
-        public static int T21V = 0;
-        public static int T22V = 0;
-        public static int T23V = 0;
-        public static int T24V = 0;
-        public static int T25V = 0;
-        public static int T26V = 0;
-        public static int T27V = 0;
-        public static int T28V = 0;
-        public static int T29V = 0;
-        public static int T30V = 0;
-        public static int T31V = 0;
-        public static int T32V = 0;
-        public static int T33V = 0;
-        public static int T34V = 0;
-        public static int T35V = 0;
-        public static int T36V = 0;
-        public static int T37V = 0;
-        public static int T38V = 0;
-        public static int T39V = 0;
-        public static int T40V = 0;
-        public static int T41V = 0;
-        public static int T42V = 0;
-        public static int T43V = 0;
-        public static int T44V = 0;
-        public static int T45V = 0;
-        public static int T46V = 0;
-        public static int T47V = 0;
-        public static int T48V = 0;
-        public static int T49V = 0;
-        public static int T50V = 0;
+        public int T1V = 0;
+        public int T2V = 0;
+        public int T3V = 0;
+        public int T4V = 0;
+        public int T5V = 0;
+        public int T6V = 0;
+        public int T7V = 0;
+        public int T8V = 0;
+        public int T9V = 0;
+        public int T10V = 0;
+        public int T11V = 0;
+        public int T12V = 0;
+        public int T13V = 0;
+        public int T14V = 0;
+        public int T15V = 0;
+        public int T16V = 0;
+        public int T17V = 0;
+        public int T18V = 0;
+        public int T19V = 0;
+        public int T20V = 0;
+        public int T21V = 0;
+        public int T22V = 0;
+        public int T23V = 0;
+        public int T24V = 0;
+        public int T25V = 0;
+        public int T26V = 0;
+        public int T27V = 0;
+        public int T28V = 0;
+        public int T29V = 0;
+        public int T30V = 0;
+        public int T31V = 0;
+        public int T32V = 0;
+        public int T33V = 0;
+        public int T34V = 0;
+        public int T35V = 0;
+        public int T36V = 0;
+        public int T37V = 0;
+        public int T38V = 0;
+        public int T39V = 0;
+        public int T40V = 0;
+        public int T41V = 0;
+        public int T42V = 0;
+        public int T43V = 0;
+        public int T44V = 0;
+        public int T45V = 0;
+        public int T46V = 0;
+        public int T47V = 0;
+        public int T48V = 0;
+        public int T49V = 0;
+        public int T50V = 0;
 
-        public static double MatchCountV = 0;
+        public double MatchCountV = 0;
 
-        public static string Back = "\U0001F02B";
-        public static string I1 = "\U0001F022";
-        public static string I2 = "\U0001F023";
-        public static string I3 = "\U0001F024";
-        public static string I4 = "\U0001F025";
-        public static string I5 = "\U0001F026";
-        public static string I6 = "\U0001F027";
-        public static string I7 = "\U0001F028";
-        public static string I8 = "\U0001F029";
-        public static string I9 = "\U0001F02A";
-        public static string I10 = "\U0001F000";
-        public static string I11 = "\U0001F001";
-        public static string I12 = "\U0001F002";
-        public static string I13 = "\U0001F003";
-        public static string I14 = "\U0001F004";
-        public static string I15 = "\U0001F005";
-        public static string I16 = "\U0001F007";
-        public static string I17 = "\U0001F008";
-        public static string I18 = "\U0001F009";
-        public static string I19 = "\U0001F00A";
-        public static string I20 = "\U0001F00B";
-        public static string I21 = "\U0001F00C";
-        public static string I22 = "\U0001F00D";
-        public static string I23 = "\U0001F00E";
-        public static string I24 = "\U0001F00F";
-        public static string I25 = "\U0001F010";
+        public string Back = "\U0001F02B";
+        public string I1 = "\U0001F022";
+        public string I2 = "\U0001F023";
+        public string I3 = "\U0001F024";
+        public string I4 = "\U0001F025";
+        public string I5 = "\U0001F026";
+        public string I6 = "\U0001F027";
+        public string I7 = "\U0001F028";
+        public string I8 = "\U0001F029";
+        public string I9 = "\U0001F02A";
+        public string I10 = "\U0001F000";
+        public string I11 = "\U0001F001";
+        public string I12 = "\U0001F002";
+        public string I13 = "\U0001F003";
+        public string I14 = "\U0001F004";
+        public string I15 = "\U0001F005";
+        public string I16 = "\U0001F007";
+        public string I17 = "\U0001F008";
+        public string I18 = "\U0001F009";
+        public string I19 = "\U0001F00A";
+        public string I20 = "\U0001F00B";
+        public string I21 = "\U0001F00C";
+        public string I22 = "\U0001F00D";
+        public string I23 = "\U0001F00E";
+        public string I24 = "\U0001F00F";
+        public string I25 = "\U0001F010";
 
-        public static string LeftID = "";
-        public static string RightID = "";
-        public static int Left = 0;
-        public static int Right = 0;
+        public string LeftID = "";
+        public string RightID = "";
+        public int Left = 0;
+        public int Right = 0;
 
-        public static Android.Graphics.Typeface Font = Android.Graphics.Typeface.Default;
-        private System.Threading.Timer matchTimer;
-        public static string FontName = "";
-        public static string HiScore;
+        public Android.Graphics.Typeface Font = Android.Graphics.Typeface.Default;
+        private const long MatchDelayMs = 1500;
+        private Handler matchHandler;
+        private Java.Lang.Runnable matchCheck;
+        private Chronometer gameClock;
+        private bool matchScheduled;
+        private bool activityPaused;
+        private long matchDue;
+        private long remainingMatchDelay;
+        private long? pausedAt;
+        public string FontName = "";
+        public string HiScore;
 
 
         //Top Menu
@@ -251,9 +259,58 @@ namespace MatchMatch
         }
 
 
+        private void CancelMatchCheck()
+        {
+            if (matchCheck != null)
+                matchHandler?.RemoveCallbacks(matchCheck);
+            matchScheduled = false;
+        }
+
+        private void ScheduleMatchCheck(long delay)
+        {
+            remainingMatchDelay = Math.Max(0L, delay);
+            if (activityPaused || matchCheck == null || Active.Count != 2)
+                return;
+            CancelMatchCheck();
+            matchDue = SystemClock.UptimeMillis() + remainingMatchDelay;
+            matchScheduled = true;
+            matchHandler.PostDelayed(matchCheck, remainingMatchDelay);
+        }
+
+        protected override void OnPause()
+        {
+            activityPaused = true;
+            if (matchScheduled)
+            {
+                remainingMatchDelay = Math.Max(0L, matchDue - SystemClock.UptimeMillis());
+                CancelMatchCheck();
+            }
+            if (TimeB && gameClock != null && !pausedAt.HasValue)
+            {
+                pausedAt = SystemClock.ElapsedRealtime();
+                gameClock.Stop();
+            }
+            base.OnPause();
+        }
+
+        protected override void OnResume()
+        {
+            base.OnResume();
+            activityPaused = false;
+            if (TimeB && gameClock != null && pausedAt.HasValue)
+            {
+                gameClock.Base += SystemClock.ElapsedRealtime() - pausedAt.Value;
+                pausedAt = null;
+                gameClock.Start();
+            }
+            if (Active.Count == 2)
+                ScheduleMatchCheck(remainingMatchDelay);
+        }
+
         protected override void OnDestroy()
         {
-            matchTimer?.Dispose();
+            CancelMatchCheck();
+            gameClock?.Stop();
             base.OnDestroy();
         }
 
@@ -329,6 +386,8 @@ namespace MatchMatch
             TextView HiScoreText = FindViewById<TextView>(Resource.Id.HiScoreText);
             TextView HiScoreView = FindViewById<TextView>(Resource.Id.HiScoreView);
             Chronometer chronometer1 = FindViewById<Chronometer>(Resource.Id.Time1);
+            gameClock = chronometer1;
+            matchHandler = new Handler(Looper.MainLooper);
             Android.Widget.Button NewGame = FindViewById<Android.Widget.Button>(Resource.Id.NewGame);
             Spinner ThemePicker = FindViewById<Spinner>(Resource.Id.ThemePicker);
 
@@ -475,6 +534,7 @@ namespace MatchMatch
             ArrayAdapter ThemeSet = new ArrayAdapter(this, Resource.Layout.spinner_item, Themes);
             ThemeSet.SetDropDownViewResource(Resource.Layout.spinner_item);
             ThemePicker.Adapter = ThemeSet;
+            ThemePicker.ContentDescription = "Theme for next game";
 
           
 
@@ -837,11 +897,13 @@ namespace MatchMatch
 
 
                 //Complete
-                if (MatchCount.Text == "25")
+                if (MatchCountV == 25)
                 {
                     chronometer1.Stop();
 
-                    int NewScore = Convert.ToInt32(Math.Round(((SystemClock.ElapsedRealtime() - chronometer1.Base) / 1000.0) - 0.5));
+                    int NewScore = (int)Math.Max(0L, (SystemClock.ElapsedRealtime() - chronometer1.Base) / 1000L);
+                    TimeB = false;
+                    pausedAt = null;
                     int OldScore = Convert.ToInt32(HiScoreView.Text);
 
                     if (NewScore < OldScore || OldScore == 0)
@@ -1215,6 +1277,9 @@ namespace MatchMatch
                 T49M = false;
                 T50M = false;
                 TimeB = false;
+                CancelMatchCheck();
+                remainingMatchDelay = 0;
+                pausedAt = null;
 
                 Used.Clear();
                 list.Clear();
@@ -1282,7 +1347,9 @@ namespace MatchMatch
             NewGame.Click += delegate
             {
 
-                SetTheme(ThemePicker.SelectedItem.ToString());
+                string selectedTheme = ThemePicker.SelectedItem?.ToString() ?? "Mahjong";
+                SetTheme(selectedTheme);
+                Title = "MatchMatch - " + selectedTheme;
 
                 T1.Enabled = true;
                 T11.Enabled = true;
@@ -1495,38 +1562,35 @@ namespace MatchMatch
                 T50V = TilesArray[49];
             };
 
-            int[] ActiveTiles = Active.ToArray();
-
-            //Check Matches
-            matchTimer = new System.Threading.Timer((e) =>
+            // Start on the first tile; check the pair once, after a consistent reveal delay.
+            void TileRevealed()
             {
-                RunOnUiThread(() =>
-                { 
-                    if (IsFinishing || IsDestroyed) return;
-                    if (Active.Count > 1)
-                    {
-                        ActiveTiles = Active.ToArray();
+                if (!TimeB)
+                {
+                    chronometer1.Base = SystemClock.ElapsedRealtime();
+                    chronometer1.Start();
+                    TimeB = true;
+                }
+                if (Active.Count == 2)
+                    ScheduleMatchCheck(MatchDelayMs);
+            }
 
-                        if (TimeB == false)
-                        {
-                            chronometer1.Base = SystemClock.ElapsedRealtime();
-                            chronometer1.Start();
-                            TimeB = true;
-                        }
+            // Keep the original Match and Reset functions on the UI thread.
+            matchCheck = new Java.Lang.Runnable(() =>
+            {
+                matchScheduled = false;
+                if (activityPaused || IsFinishing || IsDestroyed || Active.Count != 2)
+                    return;
 
-                        if (ActiveTiles[0] == ActiveTiles[1])
-                        {
-                            Match();
-                        }
-                        else
-                        {
-                            Reset();
-                        }
+                int[] ActiveTiles = Active.ToArray();
+                if (ActiveTiles[0] == ActiveTiles[1])
+                    Match();
+                else
+                    Reset();
 
-                        Active.Clear();
-                    }
-                });
-            }, null, TimeSpan.Zero, TimeSpan.FromSeconds(3));
+                Active.Clear();
+                remainingMatchDelay = 0;
+            });
 
             T1.Click += delegate
             {
@@ -1538,6 +1602,7 @@ namespace MatchMatch
                         T1B = true;
                         T1.Text = GetTile(T1V);
                         Active.Add(T1V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1572,6 +1637,7 @@ namespace MatchMatch
                         T2B = true;
                         T2.Text = GetTile(T2V);
                         Active.Add(T2V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1591,6 +1657,7 @@ namespace MatchMatch
                         T3B = true;
                         T3.Text = GetTile(T3V);
                         Active.Add(T3V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1610,6 +1677,7 @@ namespace MatchMatch
                         T4B = true;
                         T4.Text = GetTile(T4V);
                         Active.Add(T4V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1629,6 +1697,7 @@ namespace MatchMatch
                         T5B = true;
                         T5.Text = GetTile(T5V);
                         Active.Add(T5V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1648,6 +1717,7 @@ namespace MatchMatch
                         T6B = true;
                         T6.Text = GetTile(T6V);
                         Active.Add(T6V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1667,6 +1737,7 @@ namespace MatchMatch
                         T7B = true;
                         T7.Text = GetTile(T7V);
                         Active.Add(T7V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1686,6 +1757,7 @@ namespace MatchMatch
                         T8B = true;
                         T8.Text = GetTile(T8V);
                         Active.Add(T8V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1705,6 +1777,7 @@ namespace MatchMatch
                         T9B = true;
                         T9.Text = GetTile(T9V);
                         Active.Add(T9V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1724,6 +1797,7 @@ namespace MatchMatch
                         T10B = true;
                         T10.Text = GetTile(T10V);
                         Active.Add(T10V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1743,6 +1817,7 @@ namespace MatchMatch
                         T11B = true;
                         T11.Text = GetTile(T11V);
                         Active.Add(T11V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1762,6 +1837,7 @@ namespace MatchMatch
                         T12B = true;
                         T12.Text = GetTile(T12V);
                         Active.Add(T12V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1781,6 +1857,7 @@ namespace MatchMatch
                         T13B = true;
                         T13.Text = GetTile(T13V);
                         Active.Add(T13V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1800,6 +1877,7 @@ namespace MatchMatch
                         T14B = true;
                         T14.Text = GetTile(T14V);
                         Active.Add(T14V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1819,6 +1897,7 @@ namespace MatchMatch
                         T15B = true;
                         T15.Text = GetTile(T15V);
                         Active.Add(T15V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1838,6 +1917,7 @@ namespace MatchMatch
                         T16B = true;
                         T16.Text = GetTile(T16V);
                         Active.Add(T16V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1857,6 +1937,7 @@ namespace MatchMatch
                         T17B = true;
                         T17.Text = GetTile(T17V);
                         Active.Add(T17V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1876,6 +1957,7 @@ namespace MatchMatch
                         T18B = true;
                         T18.Text = GetTile(T18V);
                         Active.Add(T18V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1895,6 +1977,7 @@ namespace MatchMatch
                         T19B = true;
                         T19.Text = GetTile(T19V);
                         Active.Add(T19V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1914,6 +1997,7 @@ namespace MatchMatch
                         T20B = true;
                         T20.Text = GetTile(T20V);
                         Active.Add(T20V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1933,6 +2017,7 @@ namespace MatchMatch
                         T21B = true;
                         T21.Text = GetTile(T21V);
                         Active.Add(T21V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1952,6 +2037,7 @@ namespace MatchMatch
                         T22B = true;
                         T22.Text = GetTile(T22V);
                         Active.Add(T22V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1971,6 +2057,7 @@ namespace MatchMatch
                         T23B = true;
                         T23.Text = GetTile(T23V);
                         Active.Add(T23V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -1990,6 +2077,7 @@ namespace MatchMatch
                         T24B = true;
                         T24.Text = GetTile(T24V);
                         Active.Add(T24V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2009,6 +2097,7 @@ namespace MatchMatch
                         T25B = true;
                         T25.Text = GetTile(T25V);
                         Active.Add(T25V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2028,6 +2117,7 @@ namespace MatchMatch
                         T26B = true;
                         T26.Text = GetTile(T26V);
                         Active.Add(T26V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2047,6 +2137,7 @@ namespace MatchMatch
                         T27B = true;
                         T27.Text = GetTile(T27V);
                         Active.Add(T27V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2066,6 +2157,7 @@ namespace MatchMatch
                         T28B = true;
                         T28.Text = GetTile(T28V);
                         Active.Add(T28V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2085,6 +2177,7 @@ namespace MatchMatch
                         T29B = true;
                         T29.Text = GetTile(T29V);
                         Active.Add(T29V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2104,6 +2197,7 @@ namespace MatchMatch
                         T30B = true;
                         T30.Text = GetTile(T30V);
                         Active.Add(T30V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2123,6 +2217,7 @@ namespace MatchMatch
                         T31B = true;
                         T31.Text = GetTile(T31V);
                         Active.Add(T31V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2142,6 +2237,7 @@ namespace MatchMatch
                         T32B = true;
                         T32.Text = GetTile(T32V);
                         Active.Add(T32V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2161,6 +2257,7 @@ namespace MatchMatch
                         T33B = true;
                         T33.Text = GetTile(T33V);
                         Active.Add(T33V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2180,6 +2277,7 @@ namespace MatchMatch
                         T34B = true;
                         T34.Text = GetTile(T34V);
                         Active.Add(T34V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2199,6 +2297,7 @@ namespace MatchMatch
                         T35B = true;
                         T35.Text = GetTile(T35V);
                         Active.Add(T35V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2218,6 +2317,7 @@ namespace MatchMatch
                         T36B = true;
                         T36.Text = GetTile(T36V);
                         Active.Add(T36V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2237,6 +2337,7 @@ namespace MatchMatch
                         T37B = true;
                         T37.Text = GetTile(T37V);
                         Active.Add(T37V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2256,6 +2357,7 @@ namespace MatchMatch
                         T38B = true;
                         T38.Text = GetTile(T38V);
                         Active.Add(T38V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2275,6 +2377,7 @@ namespace MatchMatch
                         T39B = true;
                         T39.Text = GetTile(T39V);
                         Active.Add(T39V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2294,6 +2397,7 @@ namespace MatchMatch
                         T40B = true;
                         T40.Text = GetTile(T40V);
                         Active.Add(T40V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2313,6 +2417,7 @@ namespace MatchMatch
                         T41B = true;
                         T41.Text = GetTile(T41V);
                         Active.Add(T41V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2332,6 +2437,7 @@ namespace MatchMatch
                         T42B = true;
                         T42.Text = GetTile(T42V);
                         Active.Add(T42V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2351,6 +2457,7 @@ namespace MatchMatch
                         T43B = true;
                         T43.Text = GetTile(T43V);
                         Active.Add(T43V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2370,6 +2477,7 @@ namespace MatchMatch
                         T44B = true;
                         T44.Text = GetTile(T44V);
                         Active.Add(T44V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2389,6 +2497,7 @@ namespace MatchMatch
                         T45B = true;
                         T45.Text = GetTile(T45V);
                         Active.Add(T45V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2408,6 +2517,7 @@ namespace MatchMatch
                         T46B = true;
                         T46.Text = GetTile(T46V);
                         Active.Add(T46V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2427,6 +2537,7 @@ namespace MatchMatch
                         T47B = true;
                         T47.Text = GetTile(T47V);
                         Active.Add(T47V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2446,6 +2557,7 @@ namespace MatchMatch
                         T48B = true;
                         T48.Text = GetTile(T48V);
                         Active.Add(T48V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2465,6 +2577,7 @@ namespace MatchMatch
                         T49B = true;
                         T49.Text = GetTile(T49V);
                         Active.Add(T49V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2484,6 +2597,7 @@ namespace MatchMatch
                         T50B = true;
                         T50.Text = GetTile(T50V);
                         Active.Add(T50V);
+                        TileRevealed();
                     }
                     else
                     {
@@ -2496,7 +2610,7 @@ namespace MatchMatch
         }
 
 
-        public static bool UsedTile(string Tile)
+        public bool UsedTile(string Tile)
         {
             //Check if card is in use
             bool Check = true;
@@ -2512,7 +2626,7 @@ namespace MatchMatch
             return Check;
         }
 
-        public static string SetTheme(string Theme)
+        public string SetTheme(string Theme)
         {
             if (Theme == "Cards")
             {
@@ -2610,7 +2724,7 @@ namespace MatchMatch
             return Theme;
         }
 
-        public static string GetTile(int Tile)
+        public string GetTile(int Tile)
         {
             //Check if card is in use
             string Return = "";
