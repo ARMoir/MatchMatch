@@ -1,20 +1,17 @@
-﻿using Android.App;
+using Android.App;
 using Android.Widget;
 using Android.OS;
 using System.Collections.Generic;
 using System;
 using Android.Graphics;
 using Android.Content.PM;
-using Xamarin.Forms;
-using Xamarin.Essentials;
 using Android.Views;
-using Android.Gms.Ads;
 
 namespace MatchMatch
 {
 
 
-    [Activity(Label = "MatchMatch", MainLauncher = true, Icon = "@drawable/ic_launcher", ConfigurationChanges = Android.Content.PM.ConfigChanges.Orientation | Android.Content.PM.ConfigChanges.ScreenSize, ParentActivity = typeof(MainActivity))]
+    [Activity(Label = "MatchMatch", MainLauncher = true, Exported = true, Icon = "@drawable/ic_launcher", ConfigurationChanges = Android.Content.PM.ConfigChanges.Orientation | Android.Content.PM.ConfigChanges.ScreenSize)]
     public class MainActivity : Activity
     {
         public static List<string> Used = new List<string>();
@@ -211,15 +208,11 @@ namespace MatchMatch
         public static int Right = 0;
         public static int TXTsize = 0;
 
-        public static Android.Graphics.Typeface Font;
+        public static Android.Graphics.Typeface Font = Android.Graphics.Typeface.Default;
+        private System.Threading.Timer matchTimer;
         public static string FontName = "";
         public static string HiScore;
 
-        Xamarin.Forms.NavigationPage navPage = new Xamarin.Forms.NavigationPage
-        {
-            BarBackgroundColor = Xamarin.Forms.Color.Black,
-            BarTextColor = Xamarin.Forms.Color.Black,
-        };
 
         //Top Menu
         /// <summary>
@@ -229,7 +222,7 @@ namespace MatchMatch
         /// <returns></returns>
         public override bool OnCreateOptionsMenu(IMenu menu)
         {
-            MenuInflater.Inflate(Resource.Layout.top_menus, menu);
+            MenuInflater.Inflate(Resource.Menu.top_menus, menu);
 
             return base.OnCreateOptionsMenu(menu);
         }
@@ -242,7 +235,7 @@ namespace MatchMatch
 
             if (MenuItem == "About")
             {
-                var Version = AppInfo.VersionString;
+                var Version = PackageManager.GetPackageInfo(PackageName, 0).VersionName;
                 Android.App.AlertDialog.Builder builder = new Android.App.AlertDialog.Builder(this);
                 builder.SetTitle("MatchMatch");
                 builder.SetMessage(Version + (Char)10 + "Created by Alex Moir" + (Char)10 + "Alex@Moir.pw");
@@ -252,26 +245,27 @@ namespace MatchMatch
 
             if (MenuItem == "Exit")
             {
-                while (true)
-                {
-                    Android.OS.Process.KillProcess(Android.OS.Process.MyPid());
-                }
+                Finish();
             }
 
             return base.OnOptionsItemSelected(item);
         }
 
 
+        protected override void OnDestroy()
+        {
+            matchTimer?.Dispose();
+            base.OnDestroy();
+        }
+
         protected override void OnCreate(Bundle savedInstanceState)
         {
             base.OnCreate(savedInstanceState);
 
-            Xamarin.Forms.Forms.Init(this, savedInstanceState);
 
             // Set our view from the "main" layout resource
-            SetContentView(Resource.Layout.Main);
+            SetContentView(Resource.Layout.main);
 
-            //Android.Graphics.Typeface Font = Android.Graphics.Typeface.CreateFromAsset(Assets, "seguisym.ttf");
 
             TextView T1 = FindViewById<TextView>(Resource.Id.T1);
             TextView T2 = FindViewById<TextView>(Resource.Id.T2);
@@ -339,20 +333,7 @@ namespace MatchMatch
             Android.Widget.Button NewGame = FindViewById<Android.Widget.Button>(Resource.Id.NewGame);
             Spinner ThemePicker = FindViewById<Spinner>(Resource.Id.ThemePicker);
 
-            //Ads
-            var id = "";
-            //Ad1
-            id = "ca-app-pub-5231401610731728/5064897682";
-            Android.Gms.Ads.MobileAds.Initialize(ApplicationContext, id);
-            var adView = FindViewById<AdView>(Resource.Id.adView);
-            var adRequest = new AdRequest.Builder().Build();
-            adView.LoadAd(adRequest);
-            //Ad2
-            id = "ca-app-pub-5231401610731728/9929501118";
-            Android.Gms.Ads.MobileAds.Initialize(ApplicationContext, id);
-            var adView2 = FindViewById<AdView>(Resource.Id.adView2);
-            var adRequest2 = new AdRequest.Builder().Build();
-            adView2.LoadAd(adRequest2);
+            // Legacy AdMob integration is intentionally disabled in the modern build.
 
 
 
@@ -952,7 +933,7 @@ namespace MatchMatch
                     if (NewScore < OldScore || OldScore == 0)
                     {
                         HiScore = NewScore.ToString();
-                        Preferences.Set("HiScore", HiScore);
+                        Android.Preferences.PreferenceManager.GetDefaultSharedPreferences(this).Edit().PutString("HiScore", HiScore).Apply();
                         HiScoreView.Text = HiScore.ToString();
                         Toast.MakeText(this, HiScore + "s a New Best!", ToastLength.Long).Show();
                     }
@@ -1398,11 +1379,11 @@ namespace MatchMatch
 
             if (FontName == "seguisym")
             {
-                Font = Android.Graphics.Typeface.CreateFromAsset(Assets, "seguisym.ttf");
+                Font = Android.Graphics.Typeface.Default;
             }
             if (FontName == "emoji")
             {
-                Font = Android.Graphics.Typeface.CreateFromAsset(Assets, "seguisym.ttf");
+                Font = Android.Graphics.Typeface.Default;
             }
 
             T1.LayoutParameters.Width = width;
@@ -1704,10 +1685,11 @@ namespace MatchMatch
             int[] ActiveTiles = Active.ToArray();
 
             //Check Matches
-            var timer = new System.Threading.Timer((e) =>
+            matchTimer = new System.Threading.Timer((e) =>
             {
-                Device.BeginInvokeOnMainThread(() =>
+                RunOnUiThread(() =>
                 { 
+                    if (IsFinishing || IsDestroyed) return;
                     if (Active.Count > 1)
                     {
                         ActiveTiles = Active.ToArray();
